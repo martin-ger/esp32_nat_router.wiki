@@ -28,8 +28,9 @@ This is a firmware to use the ESP32 as WiFi NAT router. It routes between the ne
 - **OLED Display**: Status display on 72x40 I2C SSD1306 OLEDs (as found on some ESP32-C3 mini boards)
 - **MCP Bridge (AI-Ready)**: BETA - Control the router from AI assistants (Claude, etc.) via the Model Context Protocol
 - **Home-Assistant Integration**: Status of the router and its known clients available via MQTT
+- **Portability**: Runs on all WiFi-enabled ESP32 types (**not ESP8266** - look here instead: [esp_wifi_repeater](https://github.com/martin-ger/esp_wifi_repeater))
 
-The maximum number of simultaniously connected WiFi clients is 8 (5 on the ESP32c3) due to RAM limitations.
+The maximum number of simultaneously connected WiFi clients is 8 (5 on the ESP32c3) due to RAM limitations.
 
 ## First Boot
 
@@ -52,5 +53,6 @@ After first boot the ESP32 NAT Router will offer a WiFi network with an open AP 
 - [[MQTT-Home-Assistant|MQTT-Home-Assistant]] — Integration via MQTT
 - [[CLI Reference|CLI-Reference]] — Full command listing for the serial/remote console
 - [[Hardware|Hardware]] — LED status, OLED display, antenna switch, factory reset
+- [[WT32-ETH01]] — Ethernet uplink variant (LAN8720 PHY)
 - [[Installation|Installation]] — Flashing pre-built binaries
 - [[Building|Building]] — Compiling from source with ESP-IDF or PlatformIO

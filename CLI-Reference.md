@@ -1,7 +1,6 @@
 # CLI Reference
 
-For configuration you have to use a serial console (Putty or GtkTerm with 115200 bps).
-Use the "set_sta" and the "set_ap" command to configure the WiFi settings. Changes are stored persistently in NVS and are applied after next restart. Use "show" commands to display the current config.
+For full control over the configuration you have to use either a serial console (Putty or GtkTerm with 115200 bps) or, when configured, the remote console.
 
 ## Full Command Listing
 

@@ -13,7 +13,7 @@ The router provides a network-accessible CLI via TCP, allowing remote configurat
 
 ## Security Warning
 
-**The remote console currently uses plain TCP (unencrypted).** Only use on trusted networks. Do not expose port 2323 to the internet.
+**The remote console currently uses plain TCP (unencrypted).** Only use on trusted networks or via WireGuard-VPN. Do not expose port 2323 to the internet.
 
 ## Enabling Remote Console
 
