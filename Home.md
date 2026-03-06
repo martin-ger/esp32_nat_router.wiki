@@ -27,6 +27,7 @@ This is a firmware to use the ESP32 as WiFi NAT router. It routes between the ne
 - **LED Status Indicator**: Visual feedback for connection and traffic status
 - **OLED Display**: Status display on 72x40 I2C SSD1306 OLEDs (as found on some ESP32-C3 mini boards)
 - **MCP Bridge (AI-Ready)**: BETA - Control the router from AI assistants (Claude, etc.) via the Model Context Protocol
+- **Home-Assistant Integration**: Status of the router and its known clients available via MQTT
 
 The maximum number of simultaniously connected WiFi clients is 8 (5 on the ESP32c3) due to RAM limitations.
 
@@ -48,6 +49,7 @@ After first boot the ESP32 NAT Router will offer a WiFi network with an open AP 
 - [[WireGuard VPN|WireGuard-VPN]] — VPN tunnel configuration and server setup
 - [[Remote Console|Remote-Console]] — Network-accessible CLI via TCP
 - [[MCP Bridge|MCP-Bridge]] — AI assistant integration via Model Context Protocol
+- [[MQTT-Home-Assistant|MQTT-Home-Assistant]] — Integration via MQTT
 - [[CLI Reference|CLI-Reference]] — Full command listing for the serial/remote console
 - [[Hardware|Hardware]] — LED status, OLED display, antenna switch, factory reset
 - [[Installation|Installation]] — Flashing pre-built binaries
