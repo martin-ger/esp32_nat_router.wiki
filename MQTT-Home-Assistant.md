@@ -6,7 +6,7 @@ The router can publish telemetry and per-client statistics to an MQTT broker wit
 
 - MQTT broker (e.g. Mosquitto) accessible from the router's network
 - Home Assistant with MQTT integration configured
-- Firmware built with `CONFIG_MQTT_HOMEASSISTANT=y` (disabled by default)
+- Firmware built with `CONFIG_MQTT_HOMEASSISTANT=y` (enabled by default)
 
 ## Build Configuration
 
