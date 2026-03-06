@@ -14,7 +14,7 @@ Enable the integration in `idf.py menuconfig` under **MQTT Home Assistant**:
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| Enable MQTT Home Assistant integration | No | Compile MQTT HA support into firmware |
+| Enable MQTT Home Assistant integration | Yes | Compile MQTT HA support into firmware |
 | MQTT buffer size | 1024 B | Send/receive buffer size |
 | Default publish interval | 30 s | How often telemetry is published (5-3600s) |
 
