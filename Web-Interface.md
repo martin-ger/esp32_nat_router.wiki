@@ -37,7 +37,7 @@ Shows a WiFi network scan and allows for direct connection via the Getting Start
 ## Configuration Page (/config)
 
 Configure all advanced router settings:
-- **Access Point Settings**: Configure the ESP32's access point name, password, IP address, DNS server, and MAC address
+- **Access Point Settings**: Configure the ESP32's access point name, password, IP address, DNS server, MAC address, and security mode (WPA2/WPA3, WPA2 only, or WPA3 only)
 - **Station Settings (Uplink)**: Enter the SSID and password for the upstream WiFi network (leave password blank for open networks), with optional WPA2-Enterprise settings (EAP method, TTLS Phase 2, CA cert bundle, time check) and MAC address customization
 - **Static IP Settings**: Optionally configure a static IP for the STA (upstream) interface
 - **Remote Console**: Enable/disable, port, interface binding (AP/STA/VPN), and idle timeout

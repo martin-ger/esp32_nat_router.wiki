@@ -110,6 +110,11 @@ set_ap_dns  <dns>
 set_ap_hidden
   Hide or show the AP SSID (on/off, requires restart)
 
+set_ap_auth  [wpa2|wpa3|wpa2wpa3]
+  Set AP authentication mode (requires restart)
+  Without arguments, shows the current mode.
+  wpa2wpa3 = WPA2/WPA3 transitional (default), wpa2 = WPA2 only, wpa3 = WPA3 only
+
 set_ap_mac  <octet> <octet> <octet> <octet> <octet> <octet>
   Set MAC address of the AP interface
        <octet>  First octet
