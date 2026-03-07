@@ -42,6 +42,7 @@ Configure all advanced router settings:
 - **Static IP Settings**: Optionally configure a static IP for the STA (upstream) interface
 - **Remote Console**: Enable/disable, port, interface binding (AP/STA/VPN), and idle timeout
 - **PCAP Packet Capture**: Capture mode, snaplen (max bytes per packet), and connection status
+- **Firmware Update (OTA)**: Over-the-air firmware updates, running partition, version, and build info
 - **Device Management**: Config backup/restore, reboot, and danger zone (disable web interface)
 
 <img src="https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/UI_Config.png">
@@ -56,6 +57,31 @@ The Configuration page includes a **Config Backup / Restore** section under Devi
 - **Import (Read Config)**: Upload a previously exported JSON file to restore settings. The device reboots automatically after import to apply the configuration.
 
 This is useful for cloning settings across multiple devices or for backup before a factory reset.
+
+### Firmware Update (OTA)
+
+The Configuration page includes an **OTA (Over-The-Air)** firmware update section:
+
+- **Running**: Shows the currently active OTA partition (e.g., `ota_0` or `ota_1`)
+- **Version**: The firmware version (set via `PROJECT_VER` in CMakeLists.txt)
+- **Built**: Build date and time
+
+To update firmware:
+1. Build the new firmware with `idf.py build`
+2. Navigate to the Configuration page
+3. In the "Firmware Update (OTA)" section, click "Choose .bin file..." and select the `.bin` file from the `build/` directory
+4. Click "Upload Firmware"
+5. A progress bar shows the upload status
+6. The device reboots automatically after a successful update
+
+The upload validates the firmware before applying:
+- Checks for valid firmware header (magic byte)
+- Verifies the firmware is built for the correct chip type (e.g., ESP32 vs ESP32-C3)
+- Validates the image integrity after writing
+
+If rollback support is enabled (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y` in sdkconfig.defaults), the new firmware must confirm itself on first boot. If it fails to start, the device automatically rolls back to the previous working firmware.
+
+**Note:** OTA updates the application firmware only. The bootloader can only be updated via serial flash (`idf.py flash`).
 
 ## Mappings Page (/mappings)
 
