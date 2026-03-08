@@ -96,8 +96,9 @@ Each `firmware_*` directory contains:
 - **`esp32_nat_router.bin`** - Main application firmware
 - **`build_info.txt`** - Build metadata (timestamp, git hash, target)
 
-## Flash Download Tool (GUI)
+## Updating the Binaries (OTA)
 
-As an alternative you might use [Espressif's Flash Download Tools](https://www.espressif.com/en/products/hardware/esp32/resources) with the parameters given in the figure below (thanks to mahesh2000), update the filenames accordingly:
+Once you have installed the firmware via this flashing procedure, you can easily update the binaries directly from the web interface. Download the latest just `esp32_nat_router.bin` image for your ESP32 chip. Go to the /config page and scroll down to the OTA update section. Select the binary file and click `Update Firmware`. The router will download it, check the file, install it, and reboot. All settings will be preserved. If the reboot fails, the router will fall back to the earlier version. 
 
-![image](https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/FlasherUI.jpg)
+## Clearing the Configuration
+Even if you upload new binaries directly via the Web Installer or via esptool, all the config settings in NVRAM will be preserved. If you really want to clear them, use `factory_reset` from the CLI, press the BOOT-button for 10 seconds, or do a `esptool.py --chip esp32 erase_flash` (choose you ESP32 type here).
