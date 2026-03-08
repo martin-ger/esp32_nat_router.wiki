@@ -24,7 +24,8 @@ esptool.py --chip esp32 \
 -z --flash_mode dio --flash_freq 40m --flash_size detect \
 0x1000 firmware_esp32/bootloader.bin \
 0x8000 firmware_esp32/partition-table.bin \
-0x10000 firmware_esp32/esp32_nat_router.bin
+0xf000 firmware_esp32/ota_data_initial.bin \
+0x20000 firmware_esp32/esp32_nat_router.bin
 ```
 
 ### ESP32-C6
@@ -35,7 +36,8 @@ esptool.py --chip esp32c6 \
 -z --flash_size detect \
 0x0 firmware_esp32c6/bootloader.bin \
 0x8000 firmware_esp32c6/partition-table.bin \
-0x10000 firmware_esp32c6/esp32_nat_router.bin
+0xf000 firmware_esp32c6/ota_data_initial.bin \
+0x20000 firmware_esp32c6/esp32_nat_router.bin
 ```
 
 ### ESP32-C3
@@ -46,7 +48,8 @@ esptool.py --chip esp32c3 \
 -z --flash_size detect \
 0x0 firmware_esp32c3/bootloader.bin \
 0x8000 firmware_esp32c3/partition-table.bin \
-0x10000 firmware_esp32c3/esp32_nat_router.bin
+0xf000 firmware_esp32c3/ota_data_initial.bin \
+0x20000 firmware_esp32c3/esp32_nat_router.bin
 ```
 
 ### WT32-ETH01 (Ethernet uplink)
@@ -57,7 +60,8 @@ esptool.py --chip esp32 \
 -z --flash_mode dio --flash_freq 40m --flash_size detect \
 0x1000 firmware_wt32_eth01/bootloader.bin \
 0x8000 firmware_wt32_eth01/partition-table.bin \
-0x10000 firmware_wt32_eth01/esp32_nat_router.bin
+0xf000 firmware_wt32_eth01/ota_data_initial.bin \
+0x20000 firmware_wt32_eth01/esp32_nat_router.bin
 ```
 
 ### ESP32-S3
@@ -70,20 +74,17 @@ esptool.py --chip esp32s3 \
 -z --flash_size detect \
 0x0 firmware_esp32s3/bootloader.bin \
 0x8000 firmware_esp32s3/partition-table.bin \
-0x10000 firmware_esp32s3/esp32_nat_router.bin
+0xf000 firmware_esp32s3/ota_data_initial.bin \
+0x20000 firmware_esp32s3/esp32_nat_router.bin
 ```
 
 ## Available Artifacts
 
 Each `firmware_*` directory contains:
 
-- **`esp32_nat_router.bin`** - Main application firmware
 - **`bootloader.bin`** - ESP32 bootloader
 - **`partition-table.bin`** - Partition table
+- **`ota_data_initial.bin`** - Initial OTA data (selects first OTA partition on boot)
+- **`esp32_nat_router.bin`** - Main application firmware
 - **`build_info.txt`** - Build metadata (timestamp, git hash, target)
 
-## Flash Download Tool (GUI)
-
-As an alternative you might use [Espressif's Flash Download Tools](https://www.espressif.com/en/products/hardware/esp32/resources) with the parameters given in the figure below (thanks to mahesh2000), update the filenames accordingly:
-
-![image](https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/FlasherUI.jpg)
