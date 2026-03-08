@@ -1,5 +1,13 @@
 # Installation
 
+## Web Installer (Easiest)
+
+Flash directly from your browser — no tools or command line required:
+
+**[Open Web Installer](https://martin-ger.github.io/esp32_nat_router/)**
+
+Requires Chrome, Edge, or Opera. Select your firmware variant (WiFi or Ethernet), click "Connect & Install", and follow the prompts. All supported chips (ESP32, ESP32-C3, ESP32-C6, ESP32-S3, WT32-ETH01) are detected automatically.
+
 ## Using esptool
 
 Get and install [esptool](https://github.com/espressif/esptool):
@@ -88,3 +96,8 @@ Each `firmware_*` directory contains:
 - **`esp32_nat_router.bin`** - Main application firmware
 - **`build_info.txt`** - Build metadata (timestamp, git hash, target)
 
+## Flash Download Tool (GUI)
+
+As an alternative you might use [Espressif's Flash Download Tools](https://www.espressif.com/en/products/hardware/esp32/resources) with the parameters given in the figure below (thanks to mahesh2000), update the filenames accordingly:
+
+![image](https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/FlasherUI.jpg)

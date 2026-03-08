@@ -13,6 +13,22 @@ dhcp_reserve add AA:BB:CC:DD:EE:FF 192.168.4.10 -n MyServer
 
 This is useful for servers or IoT devices that other devices need to connect to reliably.
 
+### Blocking Clients (MAC Blacklist)
+
+You can block specific WiFi clients by MAC address. Blocked clients are immediately deauthenticated when they try to connect to the AP. This reuses the DHCP reservation table with a special IP address of `0.0.0.0` to indicate a blocked client.
+
+**Serial Console:**
+```
+dhcp_reserve block AA:BB:CC:DD:EE:FF -n "Unwanted Device"
+```
+
+**Web Interface:** On the `/mappings` page, click the **Block** button next to a connected client, then submit the form. Blocked entries show **BLOCKED** in red in the reservations table.
+
+To unblock a client, delete its reservation:
+```
+dhcp_reserve del AA:BB:CC:DD:EE:FF
+```
+
 ## Port Forwarding
 
 If you want to access a device behind the esp32 NAT router: `PC -> local router -> esp32NAT -> server`

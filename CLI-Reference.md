@@ -124,11 +124,11 @@ set_ap_mac  <octet> <octet> <octet> <octet> <octet> <octet>
        <octet>  Fifth octet
        <octet>  Sixth octet
 
-dhcp_reserve  [add|del] <mac> [<ip>] [-- <name>]
-  Add or delete a DHCP reservation
-     [add|del]  add or delete reservation
+dhcp_reserve  [add|del|block] <mac> [<ip>] [-- <name>]
+  Add/delete DHCP reservation or block a client by MAC
+  [add|del|block]  add, delete, or block
          <mac>  MAC address (AA:BB:CC:DD:EE:FF)
-          <ip>  IP address (required for add)
+          <ip>  IP address (required for add, use 0.0.0.0 to block)
   --, -n, ----name=<name>  optional device name
 
 portmap  [add|del] [TCP|UDP] <ext_portno> <int_ip> <int_portno> [STA|VPN]
