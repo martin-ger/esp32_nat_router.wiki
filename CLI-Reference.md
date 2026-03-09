@@ -211,7 +211,40 @@ remote_console   <action> [<args>]
   remote_console bind <ap,sta,vpn>    - Set interface binding
   remote_console timeout <seconds>    - Set idle timeout (0=none)
   remote_console kick                 - Disconnect current session
+
+syslog   <action> [<args>]
+  Manage remote syslog forwarding
+  syslog status                    - Show syslog configuration
+  syslog enable <server> [<port>]  - Enable syslog (default port 514)
+  syslog disable                   - Disable syslog forwarding
+
+set_tz   <TZ string>
+  Set timezone (POSIX TZ string)
+  set_tz                   - Show current timezone
+  set_tz <TZ string>       - Set timezone
+  set_tz clear             - Clear timezone (revert to UTC)
 ```
+
+## Timezone
+
+The `set_tz` command uses POSIX TZ strings in the format `STDoffsetDST,start,end`:
+
+| Example | Region |
+|---------|--------|
+| `CET-1CEST,M3.5.0/2,M10.5.0/3` | Central Europe (Berlin, Paris) |
+| `EET-2EEST,M3.5.0/3,M10.5.0/4` | Eastern Europe (Helsinki, Athens) |
+| `GMT0BST,M3.5.0/1,M10.5.0` | UK |
+| `EST5EDT,M3.2.0,M11.1.0` | US Eastern |
+| `CST6CDT,M3.2.0,M11.1.0` | US Central |
+| `MST7MDT,M3.2.0,M11.1.0` | US Mountain |
+| `PST8PDT,M3.2.0,M11.1.0` | US Pacific |
+| `JST-9` | Japan (no DST) |
+| `AEST-10AEDT,M10.1.0,M4.1.0/3` | Australia Eastern |
+| `UTC` | UTC |
+
+Note: The offset sign is inverted from what you might expect. UTC+1 (Central Europe) is written as `-1` because POSIX defines it as hours *west* of UTC.
+
+The timezone is persisted in NVS and restored on boot. It affects syslog timestamps and any other time display.
 
 ## Special Characters
 
