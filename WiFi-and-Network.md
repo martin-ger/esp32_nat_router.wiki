@@ -59,6 +59,34 @@ portmap add TCP 8080 192.168.4.2 80 VPN
 
 **Tip:** When you assign a name to a DHCP reservation, you can use that name instead of the IP address when creating firewall (ACL) rules. For example, after creating a reservation with `-n MyPhone`, you can use `MyPhone` as source or destination in ACL rules.
 
+## 5 GHz Band Selection (ESP32-C5)
+
+The ESP32-C5 supports dual-band WiFi (2.4 GHz and 5 GHz). Since the ESP32 operates in AP+STA mode with a single radio, the AP channel always follows the STA channel — there is no independent channel selection.
+
+When connecting to an upstream network that is available on both bands, you can configure a band preference:
+
+| Setting | Behavior |
+|---------|----------|
+| `auto` | Connect to the strongest signal regardless of band (default) |
+| `2.4` | Prefer 2.4 GHz — longer range, more congested |
+| `5` | Prefer 5 GHz — higher throughput, shorter range |
+
+The router performs a BSSID-aware connection: it scans for all access points with the configured SSID, filters by the preferred band, and connects to the strongest one. If no APs are found on the preferred band, it falls back to the other band automatically.
+
+### Configuration
+
+**Web Interface:** On the `/config` page, a "Band Preference" dropdown appears in the Station Settings section (ESP32-C5 only).
+
+**Serial Console:**
+```
+set_sta_band auto       # Auto-select best signal (default)
+set_sta_band 2.4        # Prefer 2.4 GHz
+set_sta_band 5          # Prefer 5 GHz
+set_sta_band            # Show current setting
+```
+
+Changes require a restart. The `show status` and `show config` commands display the current band and preference on ESP32-C5. The `scan` command includes a Band column showing 2.4G or 5G for each network.
+
 ## WPA2-Enterprise
 
 The router supports connecting to WPA2-Enterprise (802.1X) networks, commonly used in corporate and university environments. This allows the ESP32 to bridge an enterprise network to a standard WPA2-PSK access point.

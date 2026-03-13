@@ -34,6 +34,44 @@ Changes take effect after restart.
 
 **Note**: Some boards have active-low LEDs. ESP32-S3 often uses GPIO 48 for an addressable RGB LED (WS2812) which may require different handling.
 
+## Addressable LED Strip (WS2812 / SK6812)
+
+Instead of a plain on/off LED, you can use a single addressable LED (WS2812, SK6812, or compatible) to show router status via color:
+
+| Color | Meaning |
+|-------|---------|
+| Red pulse | Not connected to upstream AP (breathing effect, 2s cycle) |
+| Yellow pulse | Connecting to upstream AP |
+| Green | Connected (brightness increases with number of connected clients) |
+| Cyan flash | Traffic burst detected |
+| Red/blue alternation | Factory reset in progress (BOOT button held) |
+
+The addressable LED and the plain GPIO LED are mutually exclusive — configure one or the other, not both.
+
+### Configuration
+
+The LED strip is **disabled** by default. To enable it, set the data GPIO pin:
+
+```
+set_led_strip 27         # Set LED strip data pin to GPIO 27
+set_led_strip none       # Disable LED strip (default)
+set_led_strip            # Show current setting
+```
+
+Changes take effect after restart. The setting is stored in NVS under key `ls_gpio`.
+
+### Wiring
+
+Connect a single WS2812 or SK6812 LED:
+
+| LED Pin | Connection |
+|---------|------------|
+| DIN | GPIO pin (set via `set_led_strip`) |
+| VDD | +5V |
+| GND | GND |
+
+**Note**: Most WS2812 LEDs require 5V power but accept 3.3V logic on DIN. If the LED is unreliable, add a level shifter or power the LED from 3.3V (reduced brightness but more reliable signaling).
+
 ## OLED Display (ESP32-C3 only)
 
 The firmware supports a 72x40 pixel (0.42") SSD1306 OLED display over I2C. This is specifically designed for the small I2C OLEDs found on certain ESP32-C3 mini boards. Other display sizes or drivers are not supported.
@@ -81,6 +119,7 @@ The BOOT button GPIO is selected automatically at compile time based on the chip
 |------|-----------------|
 | ESP32, ESP32-S2, ESP32-S3 | GPIO 0 |
 | ESP32-C3, ESP32-C2, ESP32-C6 | GPIO 9 |
+| ESP32-C5 | GPIO 28 |
 
 ### How to Use
 

@@ -30,7 +30,7 @@ The WiFi Scan page "Connect" buttons link directly to this page with the SSID pr
 
 ## WiFi Scan Page (/scan)
 
-Shows a WiFi network scan and allows for direct connection via the Getting Started page.
+Shows a WiFi network scan and allows for direct connection via the Getting Started page. On ESP32-C5, a channel column with band indicator (2.4G/5G) is displayed for each network.
 
 <img src="https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/UI_Scan.png">
 
@@ -38,7 +38,7 @@ Shows a WiFi network scan and allows for direct connection via the Getting Start
 
 Configure all advanced router settings:
 - **Access Point Settings**: Configure the ESP32's access point name, password, IP address, DNS server, MAC address, and security mode (WPA2/WPA3, WPA2 only, or WPA3 only)
-- **Station Settings (Uplink)**: Enter the SSID and password for the upstream WiFi network (leave password blank for open networks), with optional WPA2-Enterprise settings (EAP method, TTLS Phase 2, CA cert bundle, time check) and MAC address customization
+- **Station Settings (Uplink)**: Enter the SSID and password for the upstream WiFi network (leave password blank for open networks), with optional WPA2-Enterprise settings (EAP method, TTLS Phase 2, CA cert bundle, time check), MAC address customization, and band preference (auto/2.4 GHz/5 GHz on ESP32-C5)
 - **Static IP Settings**: Optionally configure a static IP for the STA (upstream) interface
 - **Remote Console**: Enable/disable, port, interface binding (AP/STA/VPN), and idle timeout
 - **PCAP Packet Capture**: Capture mode, snaplen (max bytes per packet), and connection status

@@ -93,6 +93,16 @@ set_sta_mac  <octet> <octet> <octet> <octet> <octet> <octet>
 
 scan
   Scan for available WiFi networks
+  On ESP32-C5, shows an additional Band column (2.4G/5G) for each network.
+
+set_sta_band  [auto|2.4|5]
+  Set STA band preference (ESP32-C5 only)
+  auto   Connect to strongest signal regardless of band (default)
+  2.4    Prefer 2.4 GHz networks
+  5      Prefer 5 GHz networks
+  Without arguments, shows current setting. Requires restart.
+  The router scans for the configured SSID and selects the best BSSID
+  on the preferred band, falling back to the other band if unavailable.
 
 set_ap  <ssid> <passwd>
   Set SSID and password of the SoftAP
@@ -176,6 +186,12 @@ set_led_gpio
 
 set_led_lowactive
   Set LED to low-active (inverted) mode for active-low LEDs
+
+set_led_strip  <gpio_number|none>
+  Set GPIO for addressable LED strip (WS2812/SK6812)
+  <gpio_number>  GPIO pin for WS2812 data line (0-48)
+  none           Disable addressable LED strip (default)
+  Without arguments, shows current setting. Requires restart.
 
 set_hostname  <name>
   Set DHCP client hostname for upstream network (empty to use default)

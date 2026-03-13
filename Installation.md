@@ -6,7 +6,7 @@ Flash directly from your browser — no tools or command line required:
 
 **[Open Web Installer](https://martin-ger.github.io/esp32_nat_router/)**
 
-Requires Chrome, Edge, or Opera. Select your firmware variant (WiFi or Ethernet), click "Connect & Install", and follow the prompts. All supported chips (ESP32, ESP32-C3, ESP32-C6, ESP32-S3, WT32-ETH01) are detected automatically.
+Requires Chrome, Edge, or Opera. Select your firmware variant (WiFi or Ethernet), click "Connect & Install", and follow the prompts. All supported chips (ESP32, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-S3, WT32-ETH01) are detected automatically.
 
 ## Updating the Binaries (OTA)
 
@@ -43,18 +43,6 @@ esptool.py --chip esp32 \
 0x20000 firmware_esp32/esp32_nat_router.bin
 ```
 
-### ESP32-C6
-
-```bash
-esptool.py --chip esp32c6 \
---before default_reset --after hard_reset write_flash \
--z --flash_size detect \
-0x0 firmware_esp32c6/bootloader.bin \
-0x8000 firmware_esp32c6/partition-table.bin \
-0xf000 firmware_esp32c6/ota_data_initial.bin \
-0x20000 firmware_esp32c6/esp32_nat_router.bin
-```
-
 ### ESP32-C3
 
 ```bash
@@ -65,6 +53,30 @@ esptool.py --chip esp32c3 \
 0x8000 firmware_esp32c3/partition-table.bin \
 0xf000 firmware_esp32c3/ota_data_initial.bin \
 0x20000 firmware_esp32c3/esp32_nat_router.bin
+```
+
+### ESP32-C5
+
+```bash
+esptool.py --chip esp32c5 \
+--before default_reset --after hard_reset write_flash \
+-z --flash_size detect \
+0x0 firmware_esp32c5/bootloader.bin \
+0x8000 firmware_esp32c5/partition-table.bin \
+0xf000 firmware_esp32c5/ota_data_initial.bin \
+0x20000 firmware_esp32c5/esp32_nat_router.bin
+```
+
+### ESP32-C6
+
+```bash
+esptool.py --chip esp32c6 \
+--before default_reset --after hard_reset write_flash \
+-z --flash_size detect \
+0x0 firmware_esp32c6/bootloader.bin \
+0x8000 firmware_esp32c6/partition-table.bin \
+0xf000 firmware_esp32c6/ota_data_initial.bin \
+0x20000 firmware_esp32c6/esp32_nat_router.bin
 ```
 
 ### WT32-ETH01 (Ethernet uplink)
