@@ -1,26 +1,24 @@
 # Building from Source
 
-## Method 1 - ESP-IDF
-
 The following are the steps required to compile this project:
 
-1. Download and setup the ESP-IDF.
+1. Download and setup the ESP-IDF (currently V5.5.x).
 
-2. In the project directory run `make menuconfig` (or `idf.py menuconfig` for cmake).
-    1. *Component config -> LWIP > [x] Enable copy between Layer2 and Layer3 packets.
-    2. *Component config -> LWIP > [x] Enable IP forwarding.
-    3. *Component config -> LWIP > [x] Enable NAT (new/experimental).
+2. Select you target ESP32 chip.
+
+```bash
+idf.py set-target <YOUR_ESP_TYPE>
+
+```
+
 3. Build the project and flash it to the ESP32.
+
+```bash
+idf.py build
+idf.py flash monitor
+```
 
 A detailed instruction on how to build, configure and flash a ESP-IDF project can also be found the official ESP-IDF guide.
-
-## Method 2 - Platformio
-
-The following are the steps required to compile this project:
-
-1. Download Visual Studio Code, and the Platform IO extension.
-2. In Platformio, install the ESP-IDF framework.
-3. Build the project and flash it to the ESP32.
 
 ## WT32-ETH01 (Ethernet Uplink) Build
 
