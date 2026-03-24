@@ -61,7 +61,7 @@ esptool.py --chip esp32c3 \
 esptool.py --chip esp32c5 \
 --before default_reset --after hard_reset write_flash \
 -z --flash_size detect \
-0x0 firmware_esp32c5/bootloader.bin \
+0x2000 firmware_esp32c5/bootloader.bin \
 0x8000 firmware_esp32c5/partition-table.bin \
 0xf000 firmware_esp32c5/ota_data_initial.bin \
 0x20000 firmware_esp32c5/esp32_nat_router.bin
