@@ -7,7 +7,7 @@ The web interface consists of seven pages:
 ## System Status Page (/)
 
 The main dashboard displays:
-- SSID and AP IP address
+- SSID and AP IP address (or **"AP Interface: Disabled"** when the AP is turned off)
 - Number of connected AP clients
 - Uplink connection status with signal strength
 - STA IP address
@@ -37,7 +37,7 @@ Shows a WiFi network scan and allows for direct connection via the Getting Start
 ## Configuration Page (/config)
 
 Configure all advanced router settings:
-- **Access Point Settings**: Configure the ESP32's access point name, password, IP address, DNS server, MAC address, and security mode (WPA2/WPA3, WPA2 only, or WPA3 only)
+- **Access Point Settings**: Configure the ESP32's access point name, password, IP address, DNS server, MAC address, security mode (WPA2/WPA3, WPA2 only, or WPA3 only), and the **Enabled** checkbox to enable or disable the AP interface (takes effect after reboot)
 - **Station Settings (Uplink)**: Enter the SSID and password for the upstream WiFi network (leave password blank for open networks), with optional WPA2-Enterprise settings (EAP method, TTLS Phase 2, CA cert bundle, time check), MAC address customization, and band preference (auto/2.4 GHz/5 GHz on ESP32-C5)
 - **Static IP Settings**: Optionally configure a static IP for the STA (upstream) interface
 - **Remote Console**: Enable/disable, port, interface binding (AP/STA/VPN), and idle timeout

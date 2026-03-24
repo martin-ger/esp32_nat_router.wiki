@@ -60,7 +60,7 @@ Add the bridge to your Claude Code MCP settings (`~/.claude/claude_desktop_confi
 | **Status** | `show_status`, `show_config`, `show_mappings`, `show_acl` | View router state and configuration |
 | **Info** | `get_heap_info`, `get_version`, `get_byte_counts`, `wifi_scan`, `ping` | System info and diagnostics |
 | **WiFi STA** | `set_sta`, `set_sta_static`, `set_sta_mac` | Upstream WiFi configuration (incl. WPA2-Enterprise) |
-| **WiFi AP** | `set_ap`, `set_ap_ip`, `set_ap_dns`, `set_ap_mac`, `set_ap_hidden` | Access point configuration |
+| **WiFi AP** | `set_ap`, `set_ap_ip`, `set_ap_dns`, `set_ap_mac`, `set_ap_hidden`, `set_ap_enabled`, `get_ap_status` | Access point configuration and enable/disable |
 | **DHCP** | `add_dhcp_reservation`, `delete_dhcp_reservation` | Fixed IP assignments by MAC |
 | **Port Forwarding** | `add_portmap`, `delete_portmap` | NAT port mapping rules (STA or VPN interface) |
 | **Firewall** | `acl_add`, `acl_delete`, `acl_clear`, `acl_clear_stats` | ACL rule management |

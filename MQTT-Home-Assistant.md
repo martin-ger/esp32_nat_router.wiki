@@ -60,6 +60,7 @@ The router should appear automatically under **Settings > Devices & Services > M
 | Restart | Button | Remotely restart the router |
 | Web UI | Switch | Enable/disable the web interface (takes effect after reboot) |
 | Remote Console | Switch | Enable/disable the remote console service |
+| AP Interface | Switch | Enable/disable the WiFi hotspot immediately (persisted across reboots) |
 
 ### Per-Client Entities
 
@@ -102,6 +103,7 @@ mqtt rediscover                    # Re-publish HA discovery configs
 | `esp32_nat_router/command/restart` | Subscribe | Send any payload to restart |
 | `esp32_nat_router/command/web_ui` | Subscribe | Send `ON`/`OFF` to toggle web UI |
 | `esp32_nat_router/command/remote_console` | Subscribe | Send `ON`/`OFF` to toggle remote console |
+| `esp32_nat_router/command/ap` | Subscribe | Send `ON`/`OFF` to enable/disable the AP interface |
 | `esp32_nat_router/clients/<MAC>` | Publish | Per-client stats JSON |
 | `homeassistant/…` | Publish | Auto-discovery config (retained) |
 
@@ -118,7 +120,8 @@ mqtt rediscover                    # Re-publish HA discovery configs
   "rssi": -52,
   "ssid": "MyNetwork",
   "web_ui": "ON",
-  "remote_console": "OFF"
+  "remote_console": "OFF",
+  "ap_enabled": "ON"
 }
 ```
 

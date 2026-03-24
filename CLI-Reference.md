@@ -61,6 +61,7 @@ tasks
 show  [status|config|mappings|acl|vpn|ota]
   Show router status, config, mappings, ACL rules, VPN or OTA info
   [status|config|mappings|acl|vpn|ota]  Type of information
+  status includes: uptime, uplink connection, IPs, byte counts, AP interface state, connected clients
 
 set_sta  <ssid> <passwd> [-u <ent_username>] [-a <ent_identity>] [-e <0-3>] [-p <0-3>] [-c <0|1>] [-t <0|1>]
   Set SSID and password of the STA interface
@@ -124,6 +125,12 @@ set_ap_auth  [wpa2|wpa3|wpa2wpa3]
   Set AP authentication mode (requires restart)
   Without arguments, shows the current mode.
   wpa2wpa3 = WPA2/WPA3 transitional (default), wpa2 = WPA2 only, wpa3 = WPA3 only
+
+ap   <enable|disable>
+  Enable or disable the AP interface immediately (no reboot required)
+  ap          - Show current AP status
+  ap enable   - Enable the AP interface and persist the setting
+  ap disable  - Disable the AP interface and persist the setting
 
 set_ap_mac  <octet> <octet> <octet> <octet> <octet> <octet>
   Set MAC address of the AP interface
