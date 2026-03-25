@@ -207,6 +207,13 @@ set_hostname  <name>
 set_ttl
   Set TTL override for upstream STA packets (0 = disabled)
 
+set_tx_power  <dBm>
+  Set WiFi TX power in dBm (2-20, 0 = max/default)
+        <dBm>  TX power: 2, 5, 7, 8, 11, 13, 14, 15, 16, 18, 20 (0 = max/default)
+  Without arguments, shows current and saved TX power.
+  Non-zero values are applied immediately and saved for reboot.
+  Setting 0 reverts to max power on next restart.
+
 set_rf_switch_XIAO  <0|1>
   XIAO ESP32-C6 only: switch between built-in ceramic antenna (0) and external antenna (1)
   Uses GPIO3 (RF switch enable) and GPIO14 (antenna select). Default: 0 (built-in).
