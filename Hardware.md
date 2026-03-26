@@ -72,9 +72,9 @@ Connect a single WS2812 or SK6812 LED:
 
 **Note**: Most WS2812 LEDs require 5V power but accept 3.3V logic on DIN. If the LED is unreliable, add a level shifter or power the LED from 3.3V (reduced brightness but more reliable signaling).
 
-## OLED Display (ESP32-C3 only)
+## OLED Display (ESP32-C3 and ESP32-S3 only)
 
-The firmware supports a 72x40 pixel (0.42") SSD1306 OLED display over I2C. This is specifically designed for the small I2C OLEDs found on certain ESP32-C3 mini boards. Other display sizes or drivers are not supported.
+The firmware supports a 72x40 pixel (0.42") SSD1306 OLED display over I2C as found on certain ESP32-C3 mini boards and the display fold on the Heltec V3 dev board. The display is specifically designed for the small I2C OLEDs  Other display sizes or drivers are not supported.
 
 The display shows:
 - AP SSID
