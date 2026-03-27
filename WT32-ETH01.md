@@ -2,6 +2,10 @@
 
 The firmware supports the [WT32-ETH01](https://github.com/egnor/wt32-eth01) board, which uses a wired Ethernet (LAN8720) uplink instead of WiFi STA. In this mode the ESP32 receives its upstream connection via the RJ45 Ethernet port and provides a WiFi AP for clients.
 
+### Other WT32-ETH01 Projects
+
+If you are looking for a plain ESP32 **Ethernet AP** (Layer 2 bridge), check out the [esp32_eth_wifi_bridge](https://github.com/martin-ger/esp32_eth_wifi_bridge). There is also "reverse" version, the [esp32_ethernet_router](https://github.com/martin-ger/esp32_ethernet_router) with **WiFi STA as uplink** (Internet) and **Ethernet as downlink** (LAN).
+
 ## Hardware
 
 The WT32-ETH01 is an ESP32-based board with an integrated LAN8720 Ethernet PHY:
