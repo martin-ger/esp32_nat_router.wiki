@@ -2,7 +2,7 @@
 
 The following are the steps required to compile this project:
 
-1. Download and setup the ESP-IDF (currently V5.5.3).
+1. Download and setup the ESP-IDF (currently V5.5.x).
 
 2. Select you target ESP32 chip.
 
