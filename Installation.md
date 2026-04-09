@@ -29,7 +29,7 @@ python3 setup.py install
 
 ## Flashing Instructions
 
-Go to esp32_nat_router project directory and use the prebuild binary artifacts from the `firmware_*` directories.
+Go to esp32_nat_router project directory and use the prebuild binary artifacts from the `firmware_*` directories. The binaries for the C3/C5/C6 are build for the JTAG USB-interface (/dev/ttyACM0). While flashing them on an older UART board (/dev/ttyUSB0) will work, the serial console will not be accessible. If you have such a board, rebuild with options `CONFIG_ESP_CONSOLE_UART_DEFAULT=y` and `CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=n`.
 
 ### ESP32
 
