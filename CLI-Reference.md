@@ -237,11 +237,12 @@ See [Packet Capture](Packet-Capture) for Wireshark integration details.
 ```
 web_ui   <enable|disable|port>
   Manage the web interface
-  web_ui              - Show current status
-  web_ui enable       - Enable web interface (after reboot)
-  web_ui disable      - Disable web interface (after reboot)
-  web_ui port <port>  - Set web server port (default 80, after reboot)
-
+  web_ui                         - Show current status
+  web_ui enable                  - Enable web interface (after reboot)
+  web_ui disable                 - Disable web interface (after reboot)
+  web_ui port <port>             - Set web server port (default 80, after reboot)
+  web_ui bind <ap|sta|vpn|all>   - Set allowed interfaces (immediate)
+  
 set_router_password
   Set router password for web and remote console (empty string to disable)
 ```

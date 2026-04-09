@@ -7,6 +7,7 @@
 - [[Packet Capture|Packet-Capture]]
 - [[WireGuard VPN|WireGuard-VPN]]
 - [[Remote Console|Remote-Console]]
+- [[Security]]
 - [[Syslog]]
 - [[MQTT Home Assistant|MQTT-Home-Assistant]]
 - [[MCP Bridge|MCP-Bridge]]

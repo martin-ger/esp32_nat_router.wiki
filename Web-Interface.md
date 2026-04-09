@@ -43,7 +43,7 @@ Configure all advanced router settings:
 - **Remote Console**: Enable/disable, port, interface binding (AP/STA/VPN), and idle timeout
 - **PCAP Packet Capture**: Capture mode, snaplen (max bytes per packet), and connection status
 - **Firmware Update (OTA)**: Over-the-air firmware updates, running partition, version, and build info
-- **Device Management**: Config backup/restore, reboot, and danger zone (disable web interface)
+- **Device Management**: Config backup/restore, reboot, and danger zone (binding (AP/STA/VPN) and disabling the web interface)
 
 <img src="https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/UI_Config.png">
 

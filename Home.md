@@ -49,6 +49,7 @@ After first boot the ESP32 NAT Router will offer a WiFi network with an open AP 
 - [[Packet Capture|Packet-Capture]] — PCAP streaming to Wireshark
 - [[WireGuard VPN|WireGuard-VPN]] — VPN tunnel configuration and server setup
 - [[Remote Console|Remote-Console]] — Network-accessible CLI via TCP
+- [[Security]] — Hardening guide: interface binding, VPN, ACL, credential handling
 - [[MCP Bridge|MCP-Bridge]] — AI assistant integration via Model Context Protocol
 - [[MQTT-Home-Assistant|MQTT-Home-Assistant]] — Integration via MQTT
 - [[CLI Reference|CLI-Reference]] — Full command listing for the serial/remote console
