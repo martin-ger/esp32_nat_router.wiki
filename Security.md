@@ -151,11 +151,11 @@ Enter a passphrase in the **Passphrase** field before clicking **Write Config**.
 
 The Poly1305 authentication tag means any tampering with the file is detected on import: a wrong passphrase or a modified ciphertext causes the import to be rejected before any settings are written.
 
-Encrypted files are safe to store in cloud storage or send over untrusted channels. The passphrase is never stored on the device.
+Encrypted exports include the WireGuard private key and PSK, making them suitable as a complete backup. Encrypted files are safe to store in cloud storage or send over untrusted channels. The passphrase is never stored on the device.
 
 ### Plain Export
 
-If no passphrase is entered the file is plain JSON. **It contains WiFi passwords and WireGuard private keys in cleartext.** Treat it like private key material:
+If no passphrase is entered the file is plain JSON. The following secrets are intentionally **omitted** from plain exports: STA WiFi password, AP WiFi password, WireGuard private key, and WireGuard PSK. The remaining settings (SSIDs, IPs, ACL rules, port maps, etc.) are exported in cleartext. Treat the file like sensitive configuration material:
 
 - Do not store it in shared drives, cloud storage, or version control.
 - Delete it after use.
@@ -196,5 +196,5 @@ esptool.py -p /dev/ttyUSB0 erase_flash
 | Disable web UI after initial config | `web_ui disable` |
 | Add ACL rules for defense in depth | `acl add to_esp TCP any * any 2323 deny` |
 | Disable PCAP when not in use (default off) | `pcap off` |
-| Don't use the MCP Bridge on an unsave network | Don't start/install Python binary |
+| Don't use the MCP Bridge on an unsave network | Don't start/install Python code |
 | Erase NVS before decommissioning | `esptool.py erase_flash` |

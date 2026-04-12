@@ -57,8 +57,8 @@ The Configuration page includes a **Config Backup / Restore** section under Devi
 
 Enter an optional passphrase in the **Passphrase** field and click **Write Config**. The browser downloads `esp32_nat_config.json`.
 
-- **No passphrase**: the file is plain JSON — human-readable, directly importable, but contains WiFi passwords and WireGuard keys in cleartext.
-- **With passphrase**: the file is an encrypted JSON envelope. The configuration is protected with XChaCha20-Poly1305 using a key derived from your passphrase via PBKDF2-HMAC-SHA256 (10 000 iterations). The file is safe to store in cloud storage or email to yourself.
+- **No passphrase**: the file is plain JSON — human-readable and directly importable. The following secrets are **omitted**: STA WiFi password, AP WiFi password, WireGuard private key, and WireGuard PSK. All other settings are exported in cleartext.
+- **With passphrase**: the file is an encrypted JSON envelope. The configuration is protected with XChaCha20-Poly1305 using a key derived from your passphrase via PBKDF2-HMAC-SHA256 (10 000 iterations). WireGuard private key and PSK **are included** in encrypted exports for a complete backup. The file is safe to store in cloud storage or email to yourself.
 
 > **Remember your passphrase.** It is not stored anywhere on the device. Without it the encrypted file cannot be recovered.
 
