@@ -143,21 +143,35 @@ See [[WireGuard VPN|WireGuard-VPN]] for detailed VPN configuration.
 
 ## Config Export Security
 
-The config export (`/api/config-export`) downloads a JSON file containing all settings, **including WiFi passwords and WireGuard private keys in plaintext**. Treat exported config files like private key material:
+The config export (`/api/config-export`) downloads a JSON file containing all router settings including WiFi passwords and WireGuard keys.
 
-- Do not store them in shared drives or version control.
-- Delete them after use.
-- The export endpoint is protected by the web UI password (if set) and subject to the same interface-bind restrictions.
+### Encrypted Export (recommended)
+
+Enter a passphrase in the **Passphrase** field before clicking **Write Config**. The file is then an opaque JSON envelope — the payload is encrypted with XChaCha20-Poly1305 and the key is derived from your passphrase using PBKDF2-HMAC-SHA256 with 10 000 iterations and a random 16-byte salt. A different salt and nonce are generated for every export, so two exports of the same config with the same passphrase produce different files.
+
+The Poly1305 authentication tag means any tampering with the file is detected on import: a wrong passphrase or a modified ciphertext causes the import to be rejected before any settings are written.
+
+Encrypted files are safe to store in cloud storage or send over untrusted channels. The passphrase is never stored on the device.
+
+### Plain Export
+
+If no passphrase is entered the file is plain JSON. **It contains WiFi passwords and WireGuard private keys in cleartext.** Treat it like private key material:
+
+- Do not store it in shared drives, cloud storage, or version control.
+- Delete it after use.
+- Transmit only over encrypted channels (e.g. through a WireGuard-protected connection to the router).
+
+The export endpoint is protected by the web UI password (if set) and subject to the same interface-bind restrictions as all other management operations.
 
 ## PCAP and MCP Bridge
 
-The PCAP stream (port 19000/UDP) carries raw packet data with no authentication. It is only active when explicitly enabled. Disable it when not in use:
+The PCAP stream (port 19000/UDP) carries raw packet data with no authentication. It is only active when explicitly enabled and always disabled after reboot. Once enabled, disable it when not used any more:
 
 ```
 pcap off
 ```
 
-The MCP Bridge (port 3000/TCP) provides full programmatic control of the router with no authentication. It should only be enabled on isolated or VPN-only networks and disabled (`mcp disable`) when not actively used.
+The MCP Bridge (port 3000/TCP) provides full programmatic control of the router with no authentication. It is a separate binary and should only be started on isolated or VPN-only networks.
 
 ## Credential Storage
 
@@ -174,12 +188,13 @@ esptool.py -p /dev/ttyUSB0 erase_flash
 | Step | Command / Action |
 |------|-----------------|
 | Set a strong password | `set_router_password <password>` |
+| Encrypt config exports | Enter a passphrase in the Web UI before exporting |
 | Restrict web UI to AP only (home) | `web_ui bind ap` |
 | Restrict web UI to VPN only (untrusted) | `web_ui bind vpn` |
 | Restrict remote console similarly | `remote_console bind ap` or `remote_console bind vpn` |
 | Disable remote console if not needed | `remote_console disable` |
 | Disable web UI after initial config | `web_ui disable` |
 | Add ACL rules for defense in depth | `acl add to_esp TCP any * any 2323 deny` |
-| Disable PCAP when not in use | `pcap off` |
-| Disable MCP Bridge when not in use | `mcp disable` |
+| Disable PCAP when not in use (default off) | `pcap off` |
+| Don't use the MCP Bridge on an unsave network | Don't start/install Python binary |
 | Erase NVS before decommissioning | `esptool.py erase_flash` |

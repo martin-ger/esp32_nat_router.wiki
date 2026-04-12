@@ -43,7 +43,7 @@ Configure all advanced router settings:
 - **Remote Console**: Enable/disable, port, interface binding (AP/STA/VPN), and idle timeout
 - **PCAP Packet Capture**: Capture mode, snaplen (max bytes per packet), and connection status
 - **Firmware Update (OTA)**: Over-the-air firmware updates, running partition, version, and build info
-- **Device Management**: Config backup/restore, reboot, and danger zone (binding (AP/STA/VPN) and disabling the web interface)
+- **Device Management**: Config backup/restore, reboot, and danger zone (disable web interface)
 
 <img src="https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/UI_Config.png">
 
@@ -51,12 +51,26 @@ Be aware that changes to AP settings (including the AP IP address) also affect t
 
 ### Config Backup / Restore
 
-The Configuration page includes a **Config Backup / Restore** section under Device Management:
+The Configuration page includes a **Config Backup / Restore** section under Device Management.
 
-- **Export (Write Config)**: Downloads a JSON file containing all router settings (WiFi credentials, DHCP reservations, port mappings, ACL rules, etc.)
-- **Import (Read Config)**: Upload a previously exported JSON file to restore settings. The device reboots automatically after import to apply the configuration.
+#### Export (Write Config)
 
-This is useful for cloning settings across multiple devices or for backup before a factory reset.
+Enter an optional passphrase in the **Passphrase** field and click **Write Config**. The browser downloads `esp32_nat_config.json`.
+
+- **No passphrase**: the file is plain JSON — human-readable, directly importable, but contains WiFi passwords and WireGuard keys in cleartext.
+- **With passphrase**: the file is an encrypted JSON envelope. The configuration is protected with XChaCha20-Poly1305 using a key derived from your passphrase via PBKDF2-HMAC-SHA256 (10 000 iterations). The file is safe to store in cloud storage or email to yourself.
+
+> **Remember your passphrase.** It is not stored anywhere on the device. Without it the encrypted file cannot be recovered.
+
+#### Import (Read Config)
+
+1. If the file was exported with a passphrase, enter it in the **Passphrase** field.
+2. Click **Choose file...** and select the `.json` file.
+3. Click **Read Config**.
+
+The device detects automatically whether the file is encrypted or plain. A wrong or missing passphrase is rejected before any settings are written. The device reboots automatically after a successful import.
+
+Encrypted config files are fully portable — they can be imported onto any device running this firmware, not just the one that exported them.
 
 ### Firmware Update (OTA)
 
