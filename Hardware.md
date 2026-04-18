@@ -109,6 +109,24 @@ set_rf_switch_XIAO 1    # External antenna
 
 Uses GPIO3 (RF switch enable) and GPIO14 (antenna select). The setting is saved to NVS and applied on every boot.
 
+## Olimex ESP32-POE-ISO (Ethernet Uplink)
+
+The firmware supports the [Olimex ESP32-POE-ISO](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/) board, which uses a wired Ethernet (LAN8720) uplink with Power-over-Ethernet support. In this mode the ESP32 receives its upstream connection via the RJ45 Ethernet port and provides a WiFi AP for clients.
+
+| Component | Details |
+|-----------|---------|
+| Chip | ESP32-WROOM-32E with integrated Ethernet MAC (EMAC) |
+| PHY | LAN8720 Ethernet PHY |
+| PHY Address | 0 |
+| PHY Power | GPIO 12 (active high) |
+| MDC | GPIO 23 |
+| MDIO | GPIO 18 |
+| RMII Clock | Output on GPIO 17 (ESP32 generates the 50 MHz clock) |
+
+The key hardware difference from the WT32-ETH01 is the RMII clock direction: the ESP32-POE-ISO requires the ESP32 to *generate* the 50 MHz reference clock on GPIO 17 rather than receiving it from the PHY chip.
+
+**Note:** GPIO 0 is not used by the Ethernet clock on this board, so the BOOT button factory reset is available.
+
 ## Factory Reset via BOOT Button
 
 You can factory reset the ESP32 NAT Router by holding the **BOOT button** for 5 seconds. This erases all settings stored in NVS (WiFi credentials, port mappings, DHCP reservations, ACL rules, passwords, etc.) and restarts the device with default configuration.
