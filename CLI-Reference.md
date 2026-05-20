@@ -68,6 +68,12 @@ show  [status|config|mappings|acl|vpn|ota]
 bytes  [[reset]]
   Show or reset STA interface byte counts
        [reset]  reset byte counts or show current counts
+
+client_stats  [enable|disable]
+  Enable or disable per-client traffic statistics (TX/RX per connected AP client).
+  Disabled by default to reduce CPU overhead on the packet hot path.
+  When enabled, per-client stats appear in `show status` and on the Mappings web page.
+  Setting is persisted in NVS and survives reboot.
 ```
 
 ---
@@ -130,6 +136,12 @@ set_ap_ip  <ip>
 set_ap_dns  <dns>
   Set DNS server for AP clients (empty to use upstream)
          <dns>  DNS server IP (empty string to clear)
+
+set_ap_nat  [on|off]
+  Enable or disable NAT on the AP interface (default: on, requires restart)
+  on   Enable NAT (default) — AP clients share the uplink IP via masquerading
+  off  Disable NAT (routed mode) — requires static routes on the upstream router
+  Without arguments, shows current setting.
 
 set_ap_hidden
   Hide or show the AP SSID (on/off, requires restart)
@@ -237,12 +249,11 @@ See [Packet Capture](Packet-Capture) for Wireshark integration details.
 ```
 web_ui   <enable|disable|port>
   Manage the web interface
-  web_ui                         - Show current status
-  web_ui enable                  - Enable web interface (after reboot)
-  web_ui disable                 - Disable web interface (after reboot)
-  web_ui port <port>             - Set web server port (default 80, after reboot)
-  web_ui bind <ap|sta|vpn|all>   - Set allowed interfaces (immediate)
-  
+  web_ui              - Show current status
+  web_ui enable       - Enable web interface (after reboot)
+  web_ui disable      - Disable web interface (after reboot)
+  web_ui port <port>  - Set web server port (default 80, after reboot)
+
 set_router_password
   Set router password for web and remote console (empty string to disable)
 ```
@@ -295,6 +306,11 @@ set_hostname  <name>
 
 set_ttl
   Set TTL override for upstream STA packets (0 = disabled)
+
+set_watchdog  [seconds]
+  Set reconnect watchdog timeout (0 = disabled, default)
+        [seconds]  0-65535; reboot after this many continuous seconds without uplink
+  Without arguments, shows current setting. Takes effect immediately.
 
 set_tx_power  <dBm>
   Set WiFi TX power in dBm (2-20, 0 = max/default)

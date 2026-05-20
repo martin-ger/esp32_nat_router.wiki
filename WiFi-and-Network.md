@@ -174,6 +174,28 @@ set_hostname ""            # Clear (reverts to default "espressif")
 
 The hostname appears in your upstream router's DHCP client list. Only letters, digits, and hyphens are allowed (max 32 characters). Changes require a restart.
 
+## Reconnect Watchdog
+
+The reconnect watchdog automatically reboots the ESP32 if the uplink (STA or Ethernet) has been down continuously for longer than a configured timeout. This is useful in remote or unattended deployments where the router may get stuck in a reconnect loop that only a reboot can resolve.
+
+- The watchdog counter starts only when the uplink is down and resets to zero on every successful connection.
+- Setting the timeout to `0` disables the watchdog entirely (default).
+
+### Configuration
+
+```
+set_watchdog           # Show current setting
+set_watchdog 60        # Reboot after 60 s without uplink
+set_watchdog 300       # Reboot after 5 minutes without uplink
+set_watchdog 0         # Disable watchdog (default)
+```
+
+The setting is stored in NVS and takes effect immediately (no restart required). When triggered, a warning is logged before rebooting:
+
+```
+W (12345) ESP32 NAT router: Watchdog: no uplink for 60 s, restarting
+```
+
 ## Custom DNS Server
 
 By default, the DNS server distributed to AP clients via DHCP is automatically learned from the upstream WiFi connection. Before the first successful STA connection, `1.1.1.1` is used as a fallback.
