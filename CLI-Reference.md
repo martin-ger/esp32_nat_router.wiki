@@ -319,6 +319,12 @@ set_tx_power  <dBm>
   Non-zero values are applied immediately and saved for reboot.
   Setting 0 reverts to max power on next restart.
 
+set_wifi_country  <CC>
+  Set WiFi regulatory country code (2-char ISO 3166, e.g. US, DE, GB; or 01 for world-safe)
+        <CC>  Two-character country code (case-insensitive). Default: 01 (world-safe, channels 1-11)
+  Without arguments, shows current country code.
+  Applied immediately and saved for reboot.
+
 set_tz   <TZ string>
   Set timezone (POSIX TZ string)
   set_tz                   - Show current timezone

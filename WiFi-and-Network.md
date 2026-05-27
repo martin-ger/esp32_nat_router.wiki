@@ -211,4 +211,35 @@ set_ap_dns 8.8.8.8         # Use Google DNS
 set_ap_dns ""              # Clear custom DNS (use upstream, default)
 ```
 
+## WiFi Country Code
+
+The country code sets the regulatory domain for the WiFi radio. It controls which channels are permitted and the maximum allowed TX power on each channel. Setting the correct country code for your location ensures legal compliance and can unlock additional channels (e.g. channels 12–13 in Europe).
+
+The default is `01`, the "world-safe" regulatory domain. It permits only the channels that are universally allowed in every country (channels 1–11 at standard power), so it works everywhere without any configuration.
+
+### Common country codes
+
+| Code | Country / Region |
+|------|-----------------|
+| `01` | World-safe default (channels 1–11) |
+| `US` | United States (channels 1–11) |
+| `GB` | United Kingdom (channels 1–13) |
+| `DE` | Germany (channels 1–13) |
+| `JP` | Japan (channels 1–13 + channel 14 for 802.11b) |
+| `AU` | Australia (channels 1–13) |
+| `CN` | China (channels 1–13) |
+
+For a full list of codes see [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+
+### Configuration
+
+```
+set_wifi_country         # Show current country code
+set_wifi_country 01      # World-safe default (channels 1–11)
+set_wifi_country US      # United States
+set_wifi_country DE      # Germany (channels 1–13)
+```
+
+The code is stored in NVS and applied immediately without a restart. It is also re-applied automatically on every boot. `show config` displays the active code.
+
 The `show config` command displays the current DNS setting under AP Settings. Changes require a restart to take effect.
