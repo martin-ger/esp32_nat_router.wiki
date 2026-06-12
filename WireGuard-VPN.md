@@ -6,7 +6,9 @@ The router supports an optional WireGuard VPN tunnel for upstream traffic. When 
 
 - **Auto-reconnect**: VPN reconnects automatically when the STA interface goes down and comes back up
 - **Web Configuration**: Full configuration via the `/vpn` page
+- **Config Import**: Paste a standard WireGuard `.conf` file (e.g. from ProtonVPN) on the `/vpn` page to auto-fill all settings
 - **CLI Configuration**: Use `set_vpn` command for console-based setup
+- **Custom DNS**: Optionally hand a specific DNS server to AP clients while the VPN is enabled, preventing DNS leaks outside the tunnel
 - **Split Tunneling**: Route all traffic through VPN (default) or only VPN-subnet traffic, letting internet traffic go direct via STA (configurable via `-R` flag or web UI)
 - **Kill Switch**: Blocks non-local AP client traffic when VPN is enabled but not connected, preventing data leakage outside the tunnel. In route-all mode, blocks all non-local traffic; in split tunnel mode, blocks only VPN-subnet-destined traffic (enabled by default, configurable via `-K` flag or web UI)
 - **Automatic MSS/PMTU**: MSS clamping (1380) and Path MTU (1440) are automatically enabled when VPN is active
@@ -33,6 +35,7 @@ show vpn
 | Tunnel IP | (positional) | - | Your tunnel IP (e.g. 10.0.0.2) |
 | Preshared Key | `-k` | empty | Optional preshared key |
 | Netmask | `-m` | 255.255.255.0 | Tunnel netmask |
+| DNS | `-d` | empty | DNS server handed to AP clients while VPN is enabled (optional) |
 | Port | `-p` | 51820 | Peer UDP port |
 | Keepalive | `-a` | 0 | Persistent keepalive (seconds, 0=disabled) |
 | Enabled | `-e` | 0 | Enable VPN (0 or 1) |
@@ -40,6 +43,32 @@ show vpn
 | Route All | `-R` | 1 | Route all traffic through VPN (1) or only VPN subnet (0, split tunnel) |
 
 All settings are persisted in NVS and applied after restart.
+
+## Importing a Config File
+
+Most VPN providers (ProtonVPN, Mullvad, etc.) and `wg-quick` produce a standard WireGuard `.conf` file. Instead of copying each field by hand, open the `/vpn` page, paste the whole file into the **Import Config** box, and click **Import & Reboot**.
+
+The importer maps the standard config keys onto the router's settings:
+
+| `.conf` line | Mapped to |
+|--------------|-----------|
+| `PrivateKey` | Private Key |
+| `Address = 10.2.0.2/32` | Tunnel IP + Netmask (CIDR prefix converted to a dotted netmask) |
+| `DNS = 10.2.0.1` | DNS |
+| `PublicKey` | Public Key |
+| `PresharedKey` | Preshared Key |
+| `Endpoint = host:51820` | Endpoint + Port |
+| `PersistentKeepalive` | Keepalive |
+| `AllowedIPs` | Route All (`0.0.0.0/0` → on; anything else → split tunnel) |
+
+After a successful import the VPN is enabled and the device reboots to apply the settings.
+
+**Notes / limitations:**
+
+- IPv4 only — IPv6 addresses and DNS entries are skipped, and only the first `Address` is used.
+- A single peer is supported; with multiple `[Peer]` sections the last one wins.
+- `PrivateKey`, `PublicKey`, `Endpoint`, and `Address` are required. A file missing any of these is rejected and the current configuration is left unchanged.
+- `wg-quick` directives the router doesn't use (`MTU`, `Table`, `PreUp`/`PostUp`, etc.) are ignored.
 
 ## Setting Up a WireGuard Server on Linux
 
@@ -125,6 +154,7 @@ Use the server's public key and the ESP32's private key to configure the router:
 - Port: 51820
 - Tunnel IP: 10.0.0.2
 - Netmask: 255.255.255.0
+- DNS: (optional) DNS server to push to AP clients, e.g. 10.0.0.1
 - Keepalive: 25 (recommended when ESP32 is behind NAT)
 - Enable: checked
 
@@ -146,5 +176,5 @@ You should see a handshake timestamp and data transfer for the ESP32 peer. On th
 
 - **No handshake**: Check that UDP port 51820 is reachable on the server. Verify keys are correct (public/private not swapped).
 - **Handshake but no traffic**: Ensure IP forwarding is enabled (`sysctl net.ipv4.ip_forward`) and the MASQUERADE rule is active (`iptables -t nat -L`).
-- **DNS not working**: The ESP32 routes all client traffic through the tunnel. Make sure the server can forward DNS queries, or set a public DNS on the ESP32's AP (`set_ap_dns 1.1.1.1`).
+- **DNS not working**: The ESP32 routes all client traffic through the tunnel. Make sure the server can forward DNS queries, set a tunnel DNS with `set_vpn -d <dns_ip>` (or the DNS field on the `/vpn` page) to push a specific resolver to AP clients while the VPN is up, or set a public DNS on the ESP32's AP (`set_ap_dns 1.1.1.1`).
 - **MTU issues**: The ESP32 automatically applies MSS clamping (1380) and Path MTU (1440). If you still see issues, try reducing the server's tunnel MTU: add `MTU = 1420` to the server's `[Interface]` section.

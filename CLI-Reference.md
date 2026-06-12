@@ -212,7 +212,7 @@ See [Firewall](Firewall) for detailed usage and examples.
 ## VPN (WireGuard)
 
 ```
-set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] [-p <port>] [-a <keepalive>] [-e <0|1>] [-K <0|1>]
+set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] [-d <dns>] [-p <port>] [-a <keepalive>] [-e <0|1>] [-K <0|1>] [-R <0|1>]
   Configure WireGuard VPN tunnel
   <private_key>  WireGuard private key (base64)
   <public_key>   Peer public key (base64)
@@ -220,11 +220,15 @@ set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] 
   <address>      Tunnel IP address (e.g. 10.0.0.2)
   -k, --psk      Preshared key (optional)
   -m, --mask     Tunnel netmask (default: 255.255.255.0)
+  -d, --dns      DNS server for AP clients while VPN is up (optional)
   -p, --port     Peer UDP port (default: 51820)
   -a, --keepalive Persistent keepalive seconds (0 = disabled)
   -e, --enable   Enable VPN (0 or 1)
   -K, --killswitch Block AP client internet when VPN down (default: 1)
+  -R, --route-all  Route all traffic through VPN (1) or only VPN subnet (0, split tunnel)
 ```
+
+To import a provider `.conf` file (e.g. ProtonVPN), use the **Import Config** box on the `/vpn` web page.
 
 See [WireGuard VPN](WireGuard-VPN) for setup instructions.
 
