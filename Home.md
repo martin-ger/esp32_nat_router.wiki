@@ -53,6 +53,7 @@ After first boot the ESP32 NAT Router will offer a WiFi network with an open AP 
 - [[MCP Bridge|MCP-Bridge]] — AI assistant integration via Model Context Protocol
 - [[MQTT-Home-Assistant|MQTT-Home-Assistant]] — Integration via MQTT
 - [[CLI Reference|CLI-Reference]] — Full command listing for the serial/remote console
+- [[NVS Storage|NVS-Storage]] — Reference of all persisted configuration keys
 - [[Hardware|Hardware]] — LED status, OLED display, antenna switch, factory reset
 - [[WT32-ETH01]] — Ethernet uplink variant (LAN8720 PHY)
 - [[Installation|Installation]] — Flashing pre-built binaries
