@@ -12,6 +12,7 @@
 - [[MQTT Home Assistant|MQTT-Home-Assistant]]
 - [[MCP Bridge|MCP-Bridge]]
 - [[CLI Reference|CLI-Reference]]
+- [[NVS Storage|NVS-Storage]]
 - [[Hardware]]
 - [[WT32-ETH01]]
 - [[Installation]]
