@@ -95,7 +95,10 @@ See [[WireGuard VPN|WireGuard-VPN]] for full details.
 | `tz` | str | POSIX timezone string (e.g. `CET-1CEST,M3.5.0,M10.5.0/3`). |
 | `wifi_cc` | str | Wi-Fi country/regulatory code (e.g. `US`, `DE`). |
 | `tx_power` | i32 | Wi-Fi TX power in dBm (valid range 2–20). |
-| `rf_switch` | i32 | `1` = enable the external-antenna RF switch (XIAO ESP32-C6). |
+| `ant_gpio` | i32 | GPIO driving the antenna (RF) switch (`-1` = antenna switching disabled). |
+| `ant_en` | i32 | Optional RF-switch enable GPIO, held low while in use (`-1` = none). |
+| `ant_sel` | i32 | Level driven on `ant_gpio`: `0` = on-board antenna, `1` = external antenna. |
+| `rf_switch` | i32 | Legacy XIAO ESP32-C6 key: `1` = external antenna. Only read when `ant_gpio` is unset. |
 | `wd_s` | i32 | Reconnect watchdog timeout, in seconds (`0` = disabled). |
 | `cstats_en` | i32 | `1` = per-client traffic statistics enabled. |
 | `log_level` | u8 | System log verbosity level. |

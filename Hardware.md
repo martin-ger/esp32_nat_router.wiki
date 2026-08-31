@@ -98,16 +98,40 @@ oled status              # Show current configuration
 
 The default I2C pins (SDA=5, SCL=6) match the typical wiring on ESP32-C3 mini boards with built-in OLED.
 
-## XIAO ESP32-C6 Antenna Switch
+## Antenna Switch (on-board / external antenna)
 
-The XIAO ESP32-C6 board has a hardware RF switch to select between the built-in ceramic antenna and an external antenna:
+Boards that carry both an on-board antenna and an IPEX/u.FL connector route the
+RF path through a switch driven by a GPIO. The control pin is configuration, not
+a compile-time constant, so any such board can be driven with `set_antenna` or
+from the web UI (Configuration -> Antenna Switch):
+
+```
+set_antenna                 # Show the current configuration
+set_antenna <gpio> <0|1>    # Control pin and antenna: 0 = on-board, 1 = external
+set_antenna <gpio> <0|1> <enable_gpio>   # Boards with a separate enable pin
+set_antenna 1               # Switch antenna using the pin already configured
+set_antenna off             # Disable switching, release the pins
+```
+
+Antenna switching is disabled by default — no pin is driven until a control GPIO
+is set. The setting is applied immediately, saved to NVS and re-applied on every
+boot.
+
+| Board | Command | Wiring |
+|-------|---------|--------|
+| Waveshare ESP32-C5-Zero | `set_antenna 26 1` | GPIO26 low = on-board, high = external (IPEX-1). No enable pin. |
+| XIAO ESP32-C6 | `set_antenna 14 1 3` | GPIO14 selects (low = built-in ceramic, high = external), GPIO3 enables the RF switch. |
+
+On the XIAO ESP32-C6 the older command still works and is a shorthand for the
+same thing:
 
 ```
 set_rf_switch_XIAO 0    # Built-in ceramic antenna (default)
 set_rf_switch_XIAO 1    # External antenna
 ```
 
-Uses GPIO3 (RF switch enable) and GPIO14 (antenna select). The setting is saved to NVS and applied on every boot.
+Existing installations that only have the legacy `rf_switch` NVS key keep
+working: it is used at boot when no `ant_gpio` is configured.
 
 ## Olimex ESP32-POE-ISO (Ethernet Uplink)
 

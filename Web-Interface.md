@@ -42,6 +42,7 @@ Configure all advanced router settings:
 - **Static IP Settings**: Optionally configure a static IP for the STA (upstream) interface
 - **Remote Console**: Enable/disable, port, interface binding (AP/STA/VPN), and idle timeout
 - **PCAP Packet Capture**: Capture mode, snaplen (max bytes per packet), and connection status
+- **Antenna Switch**: Control GPIO, optional enable GPIO, and the selected antenna (on-board or external) for boards with an RF switch (e.g. GPIO 26 on the Waveshare ESP32-C5-Zero, GPIO 14 with enable GPIO 3 on the XIAO ESP32-C6). Disabled until a control GPIO is set; changes apply immediately without a reboot
 - **Firmware Update (OTA)**: Over-the-air firmware updates, running partition, version, and build info
 - **Device Management**: Config backup/restore, reboot, and danger zone (disable web interface)
 

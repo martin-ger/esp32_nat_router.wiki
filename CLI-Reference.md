@@ -365,10 +365,26 @@ set_oled_gpio  <sda> <scl>
        <scl>  SCL GPIO number (0-48)
   Without arguments, shows current pin assignment.
 
+set_antenna  [<gpio>] <0|1> [<enable_gpio>]
+  Antenna (RF) switch for boards with an on-board and an external antenna
+  <gpio>         GPIO that drives the RF switch (control pin)
+  <0|1>          0 = on-board antenna, 1 = external antenna
+  <enable_gpio>  Optional second pin, held low while the switch is in use
+                 ("none" or omitted = the board has no enable pin)
+  set_antenna                - Show the current configuration
+  set_antenna 1              - Select the external antenna on the configured pin
+  set_antenna 26 1           - Waveshare ESP32-C5-Zero: GPIO26 high = external
+  set_antenna 14 1 3         - XIAO ESP32-C6: GPIO14 selects, GPIO3 enables
+  set_antenna off            - Disable switching and release the pins
+  Disabled by default, so no pin is driven until a control GPIO is set.
+  Applied immediately, saved to NVS and re-applied on every boot.
+  Also configurable on the web UI under Configuration -> Antenna Switch.
+
 set_rf_switch_XIAO  <0|1>
   XIAO ESP32-C6 only: switch between built-in ceramic antenna (0) and external antenna (1)
   Uses GPIO3 (RF switch enable) and GPIO14 (antenna select). Default: 0 (built-in).
-  Setting is saved to NVS and applied on every boot.
+  Shorthand for "set_antenna 14 <0|1> 3"; the setting is saved to NVS and
+  applied on every boot.
 ```
 
 ---
