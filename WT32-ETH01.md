@@ -26,7 +26,7 @@ The WT32-ETH01 is an ESP32-based board with an integrated LAN8720 Ethernet PHY:
 The Ethernet variant requires an additional sdkconfig defaults file:
 
 ```bash
-idf.py -B build_eth -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.wt32_eth01' build
+idf.py -B build_eth -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.eth_common;sdkconfig.defaults.wt32_eth01' build
 ```
 
 To flash and monitor:

@@ -27,7 +27,7 @@ The firmware supports the [WT32-ETH01](https://github.com/egnor/wt32-eth01) boar
 To build the Ethernet variant, pass the additional sdkconfig defaults file:
 
 ```bash
-idf.py -B build_eth -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.wt32_eth01' build
+idf.py -B build_eth -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.eth_common;sdkconfig.defaults.wt32_eth01' build
 ```
 
 To flash:
@@ -48,7 +48,7 @@ The firmware supports the [Olimex ESP32-POE-ISO](https://www.olimex.com/Products
 To build:
 
 ```bash
-idf.py -B build_poe_iso -D SDKCONFIG="sdkconfig.poe_iso" -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.esp32_poe_iso' build
+idf.py -B build_poe_iso -D SDKCONFIG="sdkconfig.poe_iso" -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.eth_common;sdkconfig.defaults.esp32_poe_iso' build
 ```
 
 To flash and monitor:
@@ -65,15 +65,16 @@ idf.py -B build_poe_iso -p /dev/ttyUSB0 flash monitor
 | PHY power GPIO | 16 | 12 |
 | RMII clock | Input from PHY | Output on GPIO 17 |
 
-All Ethernet GPIO assignments — including the RMII clock output pin — can also be configured interactively via `idf.py menuconfig` under **NAT Router Uplink**, or by editing `sdkconfig.defaults.esp32_poe_iso` directly:
+The settings shared by both Ethernet boards (uplink mode, EMAC driver, MDC/MDIO pins) live in `sdkconfig.defaults.eth_common`; each board file adds only its own PHY wiring. `sdkconfig.defaults.esp32_poe_iso` contains:
 
 ```
-CONFIG_ETH_MDC_GPIO=23
-CONFIG_ETH_MDIO_GPIO=18
 CONFIG_ETH_PHY_ADDR=0
 CONFIG_ETH_PHY_POWER_GPIO=12
-CONFIG_ETH_RMII_CLK_OUTPUT_GPIO=17   # -1 = input from PHY (WT32-ETH01 style)
+CONFIG_ETH_RMII_CLK_OUTPUT=y         # ESP32 generates the 50 MHz RMII clock ...
+CONFIG_ETH_RMII_CLK_OUT_GPIO=17      # ... on GPIO 17 (ESP-IDF driver defaults)
 ```
+
+All Ethernet GPIO assignments can also be changed interactively via `idf.py menuconfig` under **NAT Router Uplink**. That menu has its own `CONFIG_ETH_RMII_CLK_OUTPUT_GPIO` entry (`-1` = clock input from the PHY, WT32-ETH01 style; a GPIO number = clock output on that pin), which overrides the ESP-IDF driver default when set.
 
 ## Multi-Target Build Scripts
 
@@ -82,3 +83,5 @@ For automated building across multiple ESP32 targets with esp-idf, use the provi
 ```bash
 ./build_all_targets.sh
 ```
+
+Each target builds in its own directory with its own sdkconfig (`build_esp32`/`sdkconfig.esp32`, `build_esp32c3`/`sdkconfig.esp32c3`, ..., `build_eth`/`sdkconfig.eth`, `build_poe_iso`/`sdkconfig.poe_iso`), so a stale configuration from one target can never leak into the next. After each build the script prints how much of the 1536 KiB `ota_0` slot the image uses and warns above 95%.
