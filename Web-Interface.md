@@ -126,7 +126,7 @@ Configure Access Control Lists (ACLs) for packet filtering:
 Configure WireGuard VPN tunnel for upstream traffic:
 - **Status**: Connection state (Connected/Handshake Pending/Disconnected), tunnel IP, MSS/PMTU values
 - **Import Config**: Paste a standard WireGuard `.conf` file (e.g. from ProtonVPN) and click **Import & Reboot** to auto-fill every field. See [WireGuard VPN](WireGuard-VPN#importing-a-config-file) for the field mapping and limitations.
-- **Configuration**: Enable/disable, private key, public key, preshared key (optional), endpoint, port, tunnel IP, netmask, DNS, keepalive
+- **Configuration**: Enable/disable, private key, public key, preshared key (optional), endpoint, port, tunnel IP, netmask, DNS, keepalive, MTU
 
 When VPN is enabled, all NATed traffic from AP clients is routed through the WireGuard tunnel. MSS clamping (1380) and Path MTU (1440) are automatically applied. The VPN auto-reconnects when the STA interface goes down and comes back up. If a **DNS** is set, AP clients are handed that resolver while the VPN is enabled (reverting to the upstream DNS when it is disabled).
 

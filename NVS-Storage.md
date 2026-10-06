@@ -84,6 +84,7 @@ See [[WireGuard VPN|WireGuard-VPN]] for full details.
 | `vpn_mask` | str | Tunnel subnet mask. |
 | `vpn_dns` | str | DNS server to use while the tunnel is up. |
 | `vpn_ka` | i32 | Persistent keepalive interval, in seconds (`0` = off). |
+| `vpn_mtu` | i32 | Tunnel MTU, 1280–1420 (default 1420). MSS clamp and AP Path MTU are derived from it. |
 | `vpn_rall` | i32 | `1` = route all traffic through the tunnel (default), `0` = split tunnel. |
 | `vpn_ks` | i32 | Kill switch: block traffic if the tunnel drops. |
 

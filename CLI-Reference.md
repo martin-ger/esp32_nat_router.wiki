@@ -217,7 +217,7 @@ See [Firewall](Firewall) for detailed usage and examples.
 ## VPN (WireGuard)
 
 ```
-set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] [-d <dns>] [-p <port>] [-a <keepalive>] [-e <0|1>] [-K <0|1>] [-R <0|1>]
+set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] [-d <dns>] [-p <port>] [-a <keepalive>] [-M <mtu>] [-e <0|1>] [-K <0|1>] [-R <0|1>]
   Configure WireGuard VPN tunnel
   <private_key>  WireGuard private key (base64)
   <public_key>   Peer public key (base64)
@@ -228,6 +228,7 @@ set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] 
   -d, --dns      DNS server for AP clients while VPN is up (optional)
   -p, --port     Peer UDP port (default: 51820)
   -a, --keepalive Persistent keepalive seconds (0 = disabled)
+  -M, --mtu      Tunnel MTU 1280-1420 (default: 1420; lower for CGNAT/PPPoE/LTE)
   -e, --enable   Enable VPN (0 or 1)
   -K, --killswitch Block AP client internet when VPN down (default: 1)
   -R, --route-all  Route all traffic through VPN (1) or only VPN subnet (0, split tunnel)

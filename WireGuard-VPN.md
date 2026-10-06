@@ -11,7 +11,7 @@ The router supports an optional WireGuard VPN tunnel for upstream traffic. When 
 - **Custom DNS**: Optionally hand a specific DNS server to AP clients while the VPN is enabled, preventing DNS leaks outside the tunnel
 - **Split Tunneling**: Route all traffic through VPN (default) or only VPN-subnet traffic, letting internet traffic go direct via STA (configurable via `-R` flag or web UI)
 - **Kill Switch**: Blocks non-local AP client traffic when VPN is enabled but not connected, preventing data leakage outside the tunnel. In route-all mode, blocks all non-local traffic; in split tunnel mode, blocks only VPN-subnet-destined traffic (enabled by default, configurable via `-K` flag or web UI)
-- **Automatic MSS/PMTU**: MSS clamping (1380) and Path MTU (1440) are automatically enabled when VPN is active
+- **Automatic MSS/PMTU**: Derived from the tunnel MTU (default 1420 → MSS clamp 1380, Path MTU 1420) and enabled automatically when VPN is active
 
 ## Quick Start
 
@@ -38,6 +38,7 @@ show vpn
 | DNS | `-d` | empty | DNS server handed to AP clients while VPN is enabled (optional) |
 | Port | `-p` | 51820 | Peer UDP port |
 | Keepalive | `-a` | 0 | Persistent keepalive (seconds, 0=disabled) |
+| MTU | `-M` | 1420 | Tunnel MTU (1280–1420). MSS clamp = MTU − 40, Path MTU = MTU |
 | Enabled | `-e` | 0 | Enable VPN (0 or 1) |
 | Kill Switch | `-K` | 1 | Block AP client internet when VPN is down (0 or 1) |
 | Route All | `-R` | 1 | Route all traffic through VPN (1) or only VPN subnet (0, split tunnel) |
@@ -59,6 +60,7 @@ The importer maps the standard config keys onto the router's settings:
 | `PresharedKey` | Preshared Key |
 | `Endpoint = host:51820` | Endpoint + Port |
 | `PersistentKeepalive` | Keepalive |
+| `MTU` | MTU (if present) |
 | `AllowedIPs` | Route All (`0.0.0.0/0` → on; anything else → split tunnel) |
 
 After a successful import the VPN is enabled and the device reboots to apply the settings.
@@ -68,7 +70,7 @@ After a successful import the VPN is enabled and the device reboots to apply the
 - IPv4 only — IPv6 addresses and DNS entries are skipped, and only the first `Address` is used.
 - A single peer is supported; with multiple `[Peer]` sections the last one wins.
 - `PrivateKey`, `PublicKey`, `Endpoint`, and `Address` are required. A file missing any of these is rejected and the current configuration is left unchanged.
-- `wg-quick` directives the router doesn't use (`MTU`, `Table`, `PreUp`/`PostUp`, etc.) are ignored.
+- `wg-quick` directives the router doesn't use (`Table`, `PreUp`/`PostUp`, etc.) are ignored.
 
 ## Setting Up a WireGuard Server on Linux
 
@@ -177,4 +179,4 @@ You should see a handshake timestamp and data transfer for the ESP32 peer. On th
 - **No handshake**: Check that UDP port 51820 is reachable on the server. Verify keys are correct (public/private not swapped).
 - **Handshake but no traffic**: Ensure IP forwarding is enabled (`sysctl net.ipv4.ip_forward`) and the MASQUERADE rule is active (`iptables -t nat -L`).
 - **DNS not working**: The ESP32 routes all client traffic through the tunnel. Make sure the server can forward DNS queries, set a tunnel DNS with `set_vpn -d <dns_ip>` (or the DNS field on the `/vpn` page) to push a specific resolver to AP clients while the VPN is up, or set a public DNS on the ESP32's AP (`set_ap_dns 1.1.1.1`).
-- **MTU issues**: The ESP32 automatically applies MSS clamping (1380) and Path MTU (1440). If you still see issues, try reducing the server's tunnel MTU: add `MTU = 1420` to the server's `[Interface]` section.
+- **MTU issues** (tunnel shows *Connected* but most TCP/UDP traffic stalls): the uplink path MTU is probably below 1500 — common with carrier-grade NAT, PPPoE and LTE. Lower the router's tunnel **MTU** (web UI or `set_vpn -M <mtu>`), e.g. to 1320 for a path MTU of 1380 (WireGuard over IPv4 adds 60 bytes), or to 1280 if unsure. MSS clamp and Path MTU follow automatically. Set the same `MTU` on the server's `[Interface]` so return traffic fits too.
