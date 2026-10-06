@@ -29,6 +29,23 @@ To unblock a client, delete its reservation:
 dhcp_reserve del AA:BB:CC:DD:EE:FF
 ```
 
+### Allowing Only Known Clients (MAC Allowlist)
+
+Instead of blocking individual devices, you can block every device that is not known. With **Allow only known clients** switched on, only MAC addresses that have a DHCP reservation with a fixed IP can join the AP; every other client is deauthenticated on connect, just like a blocked one. Explicit **BLOCKED** entries keep blocking.
+
+**Serial Console:**
+```
+dhcp_reserve add AA:BB:CC:DD:EE:FF 192.168.4.10 -n "Laptop"
+set_ap_known_only on      # off to disable, no argument to show the state
+```
+
+**Web Interface:** On the `/mappings` page, tick **Allow only known clients** under *DHCP Reservations* (you are asked to confirm).
+
+Notes:
+- The setting applies to new connections immediately, no reboot needed. Clients that are already connected stay connected until they disconnect.
+- Make sure your own device has a fixed-IP reservation before switching it on, otherwise you lock yourself out of the AP. To recover, use the serial console (`set_ap_known_only off`), or the web interface from the uplink side if it is reachable there. Saving the `/setup` page also switches the option off.
+- The reservation table holds `AP_MAX_CONNECTIONS + 2` entries (shared by reservations and blocked entries), which limits how many devices can be allowed.
+
 ## Port Forwarding
 
 If you want to access a device behind the esp32 NAT router: `PC -> local router -> esp32NAT -> server`

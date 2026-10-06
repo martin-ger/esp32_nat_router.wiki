@@ -148,6 +148,9 @@ set_ap_nat  [on|off]
 set_ap_hidden
   Hide or show the AP SSID (on/off, requires restart)
 
+set_ap_known_only
+  Allow only clients with a fixed-IP DHCP reservation to join the AP (on/off)
+
 set_ap_auth  [wpa2|wpa3|wpa2wpa3]
   Set AP authentication mode (requires restart)
   Without arguments, shows the current mode.

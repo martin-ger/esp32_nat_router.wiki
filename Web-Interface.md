@@ -105,6 +105,7 @@ If rollback support is enabled (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y` in sdk
 Manage network mappings, i.e. IP addresses via DHCP and ports via port forwarding:
 - **Connected Clients**: Shows all currently connected clients with MAC, IP, and optionally name. Each client has a **Reserve** button to assign a fixed IP, and a **Block** button to blacklist the client by MAC address.
 - **DHCP Reservations**: Assign fixed IP addresses to specific MAC addresses (useful for servers/devices that need consistent IPs). Blocked clients show **BLOCKED** in red. Make sure you assign port numbers in the range of the DHCP pool.
+- **Allow only known clients**: Switch above the reservations table. When ticked, only MACs with a fixed-IP reservation can join the AP; all others are blocked on connect. Takes effect for new connections without a reboot. See [WiFi and Network](WiFi-and-Network#allowing-only-known-clients-mac-allowlist).
 - **Port Forwarding**: Create port mappings to access devices behind the NAT router (e.g., `TCP 8080 -> 192.168.4.2:80`). Each mapping can be bound to the **STA** (upstream WiFi) or **VPN** (WireGuard tunnel) interface.
 
 <img src="https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/UI_Mappings.png">
