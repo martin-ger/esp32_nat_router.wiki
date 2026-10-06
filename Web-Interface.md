@@ -22,7 +22,7 @@ The main dashboard displays:
 
 A simplified setup page for first-time configuration:
 - **Access Point**: Set AP SSID and password
-- **Uplink (Internet)**: Set upstream WiFi SSID and password
+- **Uplink (Internet)**: Set upstream WiFi SSID and password. Leaving the password field empty keeps the stored password; tick **Open network (no password)** to clear it for an open uplink
 
 The WiFi Scan page "Connect" buttons link directly to this page with the SSID pre-filled. Click "Save & Reboot" to apply changes.
 
@@ -38,7 +38,9 @@ Shows a WiFi network scan and allows for direct connection via the Getting Start
 
 Configure all advanced router settings:
 - **Access Point Settings**: Configure the ESP32's access point name, password, IP address, DNS server, MAC address, security mode (WPA2/WPA3, WPA2 only, or WPA3 only), and the **Enabled** checkbox to enable or disable the AP interface (takes effect after reboot)
-- **Station Settings (Uplink)**: Enter the SSID and password for the upstream WiFi network (leave password blank for open networks), with optional WPA2-Enterprise settings (EAP method, TTLS Phase 2, CA cert bundle, time check), MAC address customization, and band preference (auto/2.4 GHz/5 GHz on ESP32-C5)
+- **Station Settings (Uplink)**: Enter the SSID and password for the upstream WiFi network, with optional WPA2-Enterprise settings (EAP method, TTLS Phase 2, CA cert bundle, time check), MAC address customization, and band preference (auto/2.4 GHz/5 GHz on ESP32-C5)
+  - An empty password field means **unchanged**: the stored password is kept. To connect to an open network, tick **Open network (no password)**, which clears the stored password on save. The box is pre-ticked when no STA password is stored, and typing a password unticks it.
+  - A leftover password matters: with a stored password of 8+ characters, ESP-IDF only accepts WPA2 or stronger, so the router will not join an open network until the password is cleared.
 - **Static IP Settings**: Optionally configure a static IP for the STA (upstream) interface
 - **Remote Console**: Enable/disable, port, interface binding (AP/STA/VPN), and idle timeout
 - **PCAP Packet Capture**: Capture mode, snaplen (max bytes per packet), and connection status

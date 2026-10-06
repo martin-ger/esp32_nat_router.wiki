@@ -96,6 +96,8 @@ set_sta  <ssid> <passwd> [-u <ent_username>] [-a <ent_identity>] [-e <0-3>] [-p 
   -c, --cert-bundle=<0|1>  Use CA cert bundle for server validation
   -t, --no-time-check=<0|1>  Skip certificate time check
 
+  Use an empty password for an open uplink network: set_sta MyOpenWiFi ""
+
 set_sta_static  <ip> <subnet> <gw>
   Set Static IP for the STA interface
           <ip>  IP
