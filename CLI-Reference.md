@@ -60,10 +60,11 @@ light_sleep  [-t <t>] [--io=<n>]... [--io_level=<0|1>]...
 ## Status & Monitoring
 
 ```
-show  [status|config|mappings|acl|vpn|ota]
-  Show router status, config, mappings, ACL rules, VPN or OTA info
-  [status|config|mappings|acl|vpn|ota]  Type of information
+show  [status|config|mappings|acl|vpn|routes|ota]
+  Show router status, config, mappings, ACL rules, VPN, routes or OTA info
+  [status|config|mappings|acl|vpn|routes|ota]  Type of information
   status includes: uptime, uplink connection, IPs, byte counts, AP interface state, connected clients
+  routes lists every network interface (address/prefix, gateway, up/link state) and marks the default route
 
 bytes  [[reset]]
   Show or reset STA interface byte counts
@@ -75,6 +76,19 @@ client_stats  [enable|disable]
   When enabled, per-client stats appear in `show status` and on the Mappings web page.
   Setting is persisted in NVS and survives reboot.
 ```
+
+Example `show routes` output with the VPN up in route-all mode:
+
+```
+Iface  Address             Gateway          State
+-----  ------------------  ---------------  ---------------------
+wg3    10.2.0.2/32         -                up  * default
+ap2    192.168.4.1/24      192.168.4.1      up
+st1    192.168.178.57/24   192.168.178.1    up
+lo0    127.0.0.1/8         127.0.0.1        up
+```
+
+lwIP has no routing table: a packet leaves through the interface whose subnet contains the destination, and everything else uses the interface marked `* default`. `wg` is the WireGuard tunnel, `st` the STA uplink, `ap` the access point and `lo` loopback.
 
 ---
 

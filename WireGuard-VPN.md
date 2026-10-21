@@ -174,9 +174,12 @@ sudo wg show
 
 You should see a handshake timestamp and data transfer for the ESP32 peer. On the ESP32, `show vpn` or the `/vpn` web page should show "Connected".
 
+In route-all mode, `show routes` should mark the WireGuard interface (`wg…`) as `* default`. In split tunnel mode the uplink (`st…`, or the Ethernet interface on wired builds) stays the default.
+
 ## Troubleshooting
 
 - **No handshake**: Check that UDP port 51820 is reachable on the server. Verify keys are correct (public/private not swapped).
+- **Traffic bypasses the tunnel in route-all mode**: run `show routes`. If the uplink rather than `wg…` is marked `* default` while the VPN is connected, the default route was not re-asserted after an uplink event (e.g. a DHCP renewal); reconnecting the VPN or restarting the router restores it. Please report it as a bug.
 - **Handshake but no traffic**: Ensure IP forwarding is enabled (`sysctl net.ipv4.ip_forward`) and the MASQUERADE rule is active (`iptables -t nat -L`).
 - **DNS not working**: The ESP32 routes all client traffic through the tunnel. Make sure the server can forward DNS queries, set a tunnel DNS with `set_vpn -d <dns_ip>` (or the DNS field on the `/vpn` page) to push a specific resolver to AP clients while the VPN is up, or set a public DNS on the ESP32's AP (`set_ap_dns 1.1.1.1`).
 - **MTU issues** (tunnel shows *Connected* but most TCP/UDP traffic stalls): the uplink path MTU is probably below 1500 — common with carrier-grade NAT, PPPoE and LTE. Lower the router's tunnel **MTU** (web UI or `set_vpn -M <mtu>`), e.g. to 1320 for a path MTU of 1380 (WireGuard over IPv4 adds 60 bytes), or to 1280 if unsure. MSS clamp and Path MTU follow automatically. Set the same `MTU` on the server's `[Interface]` so return traffic fits too.
