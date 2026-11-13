@@ -31,7 +31,7 @@ Most settings can be changed from the **Web Interface** or the **CLI** (see
 | `gateway_addr` | str | Gateway IP used with the static STA configuration. |
 | `mac` | blob | STA MAC address override. |
 | `sta_band` | i32 | Preferred band: auto / 2.4 GHz / 5 GHz. |
-| `sta_ttl` | i32 | TTL override applied to routed STA packets (`0` = no override). |
+| `sta_ttl` | i32 | TTL override applied to IPv4 packets sent and received on the STA uplink (`0` = no override). |
 
 ## Wi-Fi — Hotspot (Access Point / AP)
 

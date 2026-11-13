@@ -164,21 +164,29 @@ Changes require a restart to take effect.
 
 ## TTL Override
 
-The router can override the TTL (Time To Live) value in the IP header for all packets sent upstream via the STA interface. This can be useful to:
+The router can override the TTL (Time To Live) value in the IPv4 header of packets on the STA uplink, in both directions:
+- **Upstream**: packets sent to the upstream network get the configured TTL just before they leave (after the normal decrement when forwarding).
+- **Downstream**: packets received from the upstream network get the configured TTL *before* they are forwarded to AP clients (like an nftables/iptables prerouting `ttl set` rule).
+
+This can be useful to:
 - Hide the presence of a NAT router from ISPs that detect multiple devices via TTL variations
 - Ensure consistent TTL values for all outgoing traffic
+- Bypass anti-tethering hotspots that send packets with TTL=1 to their clients, which a router would otherwise have to drop when forwarding them
 
 ### Configuration
 
 ```
-set_ttl 64          # Set TTL to 64 for all upstream packets
+set_ttl 64          # Set TTL to 64 for upstream and downstream packets
 set_ttl 0           # Disable TTL override (default, no change)
 set_ttl             # Show current setting
 ```
 
 The setting is stored in NVS and takes effect immediately (no restart required).
 
-**Note**: TTL override only affects packets going to the upstream network (via STA interface). It does not affect traffic between the ESP32 and its connected clients.
+**Notes**:
+- Only IPv4 is affected.
+- The downstream rewrite needs a value of 2 or more; with `set_ttl 1` only upstream packets are changed.
+- Traffic between the ESP32 and its connected clients that does not cross the uplink is not affected.
 
 ## DHCP Hostname
 

@@ -329,7 +329,7 @@ set_hostname  <name>
         <name>  Hostname (letters, digits, hyphens; max 32 chars)
 
 set_ttl
-  Set TTL override for upstream STA packets (0 = disabled)
+  Set TTL override for IPv4 packets to/from upstream (0 = disabled)
 
 set_watchdog  [seconds]
   Set reconnect watchdog timeout (0 = disabled, default)
