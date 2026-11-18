@@ -86,7 +86,24 @@ See [[WireGuard VPN|WireGuard-VPN]] for full details.
 | `vpn_ka` | i32 | Persistent keepalive interval, in seconds (`0` = off). |
 | `vpn_mtu` | i32 | Tunnel MTU, 1280–1420 (default 1420). MSS clamp and AP Path MTU are derived from it. |
 | `vpn_rall` | i32 | `1` = route all traffic through the tunnel (default), `0` = split tunnel. |
+| `vpn_lan_gw` | i32 | *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))* `1` = LAN gateway: VPN peer reaches the uplink network via NAT, with MSS clamping and Path MTU; `0` = off (default). |
 | `vpn_ks` | i32 | Kill switch: block traffic if the tunnel drops. |
+
+## WireGuard Server
+
+> **ESP32 VPN Gateway only:** these keys are part of the [ESP32 VPN Gateway](https://github.com/martin-ger/esp32_vpn_gateway) firmware (ESP32, ESP32-S3, WT32-ETH01 and ESP32-POE-ISO builds), not of the ESP32 NAT Router. See [[WireGuard Server|WireGuard-Server]].
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `wgs_enabled` | i32 | `1` = server enabled. |
+| `wgs_port` | i32 | UDP listen port (default 51820). |
+| `wgs_mtu` | i32 | Tunnel MTU, 1280–1420 (default 1420). MSS clamp = MTU − 40; also written into client configs. |
+| `wgs_ip` | str | Server tunnel address (default `10.8.0.1`). |
+| `wgs_mask` | str | Tunnel netmask (default `255.255.255.0`). |
+| `wgs_host` | str | Public host name or IP written into client configs as `Endpoint`. |
+| `wgs_privkey` | str | Server private key. Secret: left out of plain-text exports. |
+| `wgs_peers` | blob | Client table: name, public key, optional preshared key, tunnel address. Secret (preshared keys): left out of plain-text exports. |
+| `wgs_ts` | blob | Newest handshake timestamp per client (replay protection across reboots). |
 
 ## System & Radio
 

@@ -57,6 +57,9 @@ The router should appear automatically under **Settings > Devices & Services > M
 | Uplink SSID | Sensor | Name of the upstream WiFi network |
 | Free Heap | Sensor | Available heap memory (diagnostic) |
 | Uptime | Sensor | Seconds since boot (diagnostic) |
+| VPN Status *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))* | Binary Sensor | Whether the WireGuard client uplink tunnel is up (`OFF` while the VPN is disabled) |
+| VPN Clients *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))* | Sensor | Number of peers connected to the WireGuard server |
+| CPU Temperature *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))* | Sensor | Chip temperature in °C (diagnostic; ESP32-S3 only, not on the original ESP32, wt32_eth01 and esp32_poe_iso) |
 | Restart | Button | Remotely restart the router |
 | Web UI | Switch | Enable/disable the web interface (takes effect after reboot) |
 | Remote Console | Switch | Enable/disable the remote console service |
@@ -121,9 +124,15 @@ mqtt rediscover                    # Re-publish HA discovery configs
   "ssid": "MyNetwork",
   "web_ui": "ON",
   "remote_console": "OFF",
-  "ap_enabled": "ON"
+  "ap_enabled": "ON",
+  "vpn": "OFF",
+  "vpn_clients": 1,
+  "cpu_temp": 41.5
 }
 ```
+
+`vpn`, `vpn_clients` and `cpu_temp` are only sent by the [ESP32 VPN Gateway](https://github.com/martin-ger/esp32_vpn_gateway) firmware; `cpu_temp` only on chips with a temperature sensor (`null` if a reading fails).
+
 
 ### Client Payload Example
 

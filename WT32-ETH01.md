@@ -120,6 +120,7 @@ All major features work with the Ethernet variant:
 |---------|--------|
 | NAT Routing | ✅ |
 | WireGuard VPN | ✅ |
+| WireGuard Server | ✅ *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))* (see [[WireGuard Server|WireGuard-Server]]) |
 | DHCP Reservations | ✅ |
 | Port Forwarding | ✅ (interface shows as "ETH") |
 | Firewall (ACL) | ✅ |

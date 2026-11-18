@@ -6,6 +6,7 @@
 - [[Firewall]]
 - [[Packet Capture|Packet-Capture]]
 - [[WireGuard VPN|WireGuard-VPN]]
+- [[WireGuard Server|WireGuard-Server]] *(VPN Gateway)*
 - [[Remote Console|Remote-Console]]
 - [[Security]]
 - [[Syslog]]

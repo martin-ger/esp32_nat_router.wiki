@@ -231,13 +231,13 @@ See [Firewall](Firewall) for detailed usage and examples.
 ## VPN (WireGuard)
 
 ```
-set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] [-d <dns>] [-p <port>] [-a <keepalive>] [-M <mtu>] [-e <0|1>] [-K <0|1>] [-R <0|1>]
+set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] [-d <dns>] [-p <port>] [-a <keepalive>] [-M <mtu>] [-e <0|1>] [-K <0|1>] [-R <0|1>] [-L <0|1>]
   Configure WireGuard VPN tunnel
   <private_key>  WireGuard private key (base64)
   <public_key>   Peer public key (base64)
   <endpoint>     Peer endpoint host/IP
   <address>      Tunnel IP address (e.g. 10.0.0.2)
-  -k, --psk      Preshared key (optional)
+  -k, --psk      Preshared key (optional; -k "" removes it)
   -m, --mask     Tunnel netmask (default: 255.255.255.0)
   -d, --dns      DNS server for AP clients while VPN is up (optional)
   -p, --port     Peer UDP port (default: 51820)
@@ -246,11 +246,42 @@ set_vpn  <private_key> <public_key> <endpoint> <address> [-k <psk>] [-m <mask>] 
   -e, --enable   Enable VPN (0 or 1)
   -K, --killswitch Block AP client internet when VPN down (default: 1)
   -R, --route-all  Route all traffic through VPN (1) or only VPN subnet (0, split tunnel)
+  -L, --lan-gw   LAN gateway: VPN peer reaches the uplink LAN via NAT (default: 0)
 ```
+
+`-L` *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))*: the LAN gateway option exists only in the ESP32 VPN Gateway firmware.
 
 To import a provider `.conf` file (e.g. ProtonVPN), use the **Import Config** box on the `/vpn` web page.
 
 See [WireGuard VPN](WireGuard-VPN) for setup instructions.
+
+---
+
+## WireGuard Server *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))*
+
+> **ESP32 VPN Gateway only:** the `wg_server` command is part of the [ESP32 VPN Gateway](https://github.com/martin-ger/esp32_vpn_gateway) firmware (ESP32, ESP32-S3, WT32-ETH01 and ESP32-POE-ISO builds), not of the ESP32 NAT Router.
+
+```
+wg_server status                      - Show settings and peers
+wg_server enable|disable              - Turn the server on/off (restart to apply)
+wg_server port <port>                 - UDP listen port (restart to apply)
+wg_server mtu <1280-1420>             - Tunnel MTU, MSS clamp = MTU-40 (restart;
+                                        re-export client configs)
+wg_server subnet <ip> [netmask]       - Server tunnel address (restart to apply)
+wg_server host <name|ip>              - Public address written into client configs
+wg_server host -                      - Clear it (configs use the uplink address)
+wg_server genkey                      - New server key (restart; re-export all clients)
+wg_server peer add <name> [-k <pubkey>] [-i <ip>] [-s] [-p | -P <psk>]
+                                      - Add a client; without -k a key pair is
+                                        generated and the config printed once.
+                                        -s: split tunnel config instead of full
+                                        -p: generate a preshared key
+                                        -P: use this preshared key (base64)
+wg_server peer del <name>             - Remove a client
+wg_server peer conf <name> [-s]       - Print the config without the private key
+```
+
+See [WireGuard Server](WireGuard-Server) for setup instructions.
 
 ---
 

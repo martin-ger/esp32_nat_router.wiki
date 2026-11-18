@@ -107,18 +107,18 @@ The ACL firewall can add a second layer of protection independent of the interfa
 
 **Block web UI access from AP clients (port 80):**
 ```
-acl add to_ap TCP any * 192.168.4.1 80 deny
+acl to_ap TCP any * 192.168.4.1 80 deny
 ```
 
 **Block remote console from the uplink:**
 ```
-acl add to_esp TCP any * any 2323 deny
+acl to_esp TCP any * any 2323 deny
 ```
 
 **Allow management only from a specific trusted client:**
 ```
-acl add to_ap TCP 192.168.4.100 * 192.168.4.1 80 allow
-acl add to_ap TCP any * 192.168.4.1 80 deny
+acl to_ap TCP 192.168.4.100 * 192.168.4.1 80 allow
+acl to_ap TCP any * 192.168.4.1 80 deny
 ```
 
 ACL rules are evaluated in order; the first match wins. A `deny` rule without a preceding `allow` drops all matching traffic regardless of the interface-bind settings — the two mechanisms are independent and complementary.
@@ -194,7 +194,7 @@ esptool.py -p /dev/ttyUSB0 erase_flash
 | Restrict remote console similarly | `remote_console bind ap` or `remote_console bind vpn` |
 | Disable remote console if not needed | `remote_console disable` |
 | Disable web UI after initial config | `web_ui disable` |
-| Add ACL rules for defense in depth | `acl add to_esp TCP any * any 2323 deny` |
+| Add ACL rules for defense in depth | `acl to_esp TCP any * any 2323 deny` |
 | Disable PCAP when not in use (default off) | `pcap off` |
 | Don't use the MCP Bridge on an unsave network | Don't start/install Python code |
 | Erase NVS before decommissioning | `esptool.py erase_flash` |

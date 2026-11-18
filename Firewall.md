@@ -35,6 +35,8 @@ ACLs are named from the perspective of each interface - "to" means traffic arriv
 | **to_ap** | AP | Inbound | Clients → ESP32 (traffic arriving at AP interface) |
 | **from_ap** | AP | Outbound | ESP32 → Clients (traffic leaving AP interface) |
 
+*([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))* The [ESP32 VPN Gateway](https://github.com/martin-ger/esp32_vpn_gateway) firmware with the [[WireGuard Server|WireGuard-Server]] has two more lists for the server tunnel: **to_wg** (VPN clients → ESP32) and **from_wg** (ESP32 → VPN clients).
+
 ## Use Cases
 
 - **to_esp**: Block unwanted incoming traffic from the Internet
@@ -54,11 +56,14 @@ Access the firewall configuration at `/firewall`. For each ACL you can:
 ## Console Commands
 
 ```
-acl show [<list>]                    # Show rules and stats
-acl add <list> <proto> <src> <sport> <dst> <dport> <action>
-acl del <list> <index>               # Delete rule by index
-acl clear <list>                     # Clear all rules
+show acl                                                   # Show the rules and stats of all lists
+acl <list> <proto> <src> [<s_port>] <dst> [<d_port>] <action>  # Add a rule at the end
+acl <list> del <index>                                     # Delete rule by index
+acl <list> clear                                           # Clear all rules
+acl <list> clear_stats                                     # Reset the counters
 ```
+
+**Ports** are only given for TCP and UDP: a port number or `*` for any. For `IP` and `ICMP` rules, leave them out.
 
 **Address formats:**
 - `any` - matches any IP address
@@ -71,16 +76,16 @@ When displaying rules, device names are shown instead of IP addresses for /32 ru
 **Examples:**
 ```
 # Block incoming traffic from a specific IP
-acl add to_esp IP 203.0.113.50 * any * deny
+acl to_esp IP 203.0.113.50 any deny
 
 # Block a specific device by name (from DHCP reservation)
-acl add from_ap IP any * MyPhone * deny
+acl from_ap IP any MyPhone deny
 
 # Allow only DNS and HTTP/HTTPS from clients to Internet
-acl add to_ap UDP any * any 53 allow
-acl add to_ap TCP any * any 80 allow
-acl add to_ap TCP any * any 443 allow
-acl add from_esp IP any * any * deny
+acl to_ap UDP any * any 53 allow
+acl to_ap TCP any * any 80 allow
+acl to_ap TCP any * any 443 allow
+acl from_esp IP any any deny
 ```
 
 ## Rule Processing

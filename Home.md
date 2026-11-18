@@ -15,6 +15,7 @@ This is a firmware to use the ESP32 as WiFi NAT router. It routes between the ne
 
 - **NAT Routing**: Full WiFi NAT router with IP forwarding (15+ Mbps throughput)
 - **WireGuard VPN**: Optional VPN tunnel for upstream traffic with automatic MSS clamping and Path MTU
+- **WireGuard Server** *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))*: Let up to 8 clients connect in to the AP network and the internet, with client configs and QR codes generated on the device
 - **DHCP Reservations**: Assign fixed IPs to specific MAC addresses
 - **Port Forwarding**: Map external ports to internal devices
 - **Firewall**: Define ACL to restrict or monitor traffic
@@ -48,6 +49,7 @@ After first boot the ESP32 NAT Router will offer a WiFi network with an open AP 
 - [[Firewall|Firewall]] — ACL packet filtering rules and configuration
 - [[Packet Capture|Packet-Capture]] — PCAP streaming to Wireshark
 - [[WireGuard VPN|WireGuard-VPN]] — VPN tunnel configuration and server setup
+- [[WireGuard Server|WireGuard-Server]] — Inbound VPN server for remote clients *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))*
 - [[Remote Console|Remote-Console]] — Network-accessible CLI via TCP
 - [[Security]] — Hardening guide: interface binding, VPN, ACL, credential handling
 - [[MCP Bridge|MCP-Bridge]] — AI assistant integration via Model Context Protocol

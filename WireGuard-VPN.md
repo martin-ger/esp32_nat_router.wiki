@@ -12,6 +12,7 @@ The router supports an optional WireGuard VPN tunnel for upstream traffic. When 
 - **Split Tunneling**: Route all traffic through VPN (default) or only VPN-subnet traffic, letting internet traffic go direct via STA (configurable via `-R` flag or web UI)
 - **Kill Switch**: Blocks non-local AP client traffic when VPN is enabled but not connected, preventing data leakage outside the tunnel. In route-all mode, blocks all non-local traffic; in split tunnel mode, blocks only VPN-subnet-destined traffic (enabled by default, configurable via `-K` flag or web UI)
 - **Automatic MSS/PMTU**: Derived from the tunnel MTU (default 1420 → MSS clamp 1380, Path MTU 1420) and enabled automatically when VPN is active
+- **LAN Gateway** (opt-in) *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))*: other machines on the VPN reach hosts on the router's uplink network, NAT'ed to the router's uplink address, with MSS clamping and Path MTU for those hosts (see [LAN Gateway](#lan-gateway))
 
 ## Quick Start
 
@@ -33,7 +34,7 @@ show vpn
 | Public Key | (positional) | - | Peer's public key (base64) |
 | Endpoint | (positional) | - | Peer endpoint IP or hostname |
 | Tunnel IP | (positional) | - | Your tunnel IP (e.g. 10.0.0.2) |
-| Preshared Key | `-k` | empty | Optional preshared key |
+| Preshared Key | `-k` | empty | Optional preshared key; `-k ""` removes it |
 | Netmask | `-m` | 255.255.255.0 | Tunnel netmask |
 | DNS | `-d` | empty | DNS server handed to AP clients while VPN is enabled (optional) |
 | Port | `-p` | 51820 | Peer UDP port |
@@ -42,8 +43,48 @@ show vpn
 | Enabled | `-e` | 0 | Enable VPN (0 or 1) |
 | Kill Switch | `-K` | 1 | Block AP client internet when VPN is down (0 or 1) |
 | Route All | `-R` | 1 | Route all traffic through VPN (1) or only VPN subnet (0, split tunnel) |
+| LAN Gateway *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))* | `-L` | 0 | Let the VPN peer reach hosts on the uplink network (0 or 1), see below |
 
 All settings are persisted in NVS and applied after restart.
+
+## LAN Gateway
+
+> **ESP32 VPN Gateway only:** the LAN gateway is part of the [ESP32 VPN Gateway](https://github.com/martin-ger/esp32_vpn_gateway) firmware (ESP32, ESP32-S3, WT32-ETH01 and ESP32-POE-ISO builds), not of the ESP32 NAT Router.
+
+By default, the tunnel only serves the router's own AP clients. With the LAN gateway on (`set_vpn -L 1` or **LAN Gateway** on the `/vpn` page, then restart), machines on the VPN can also reach hosts on the router's **uplink network** — the network the ESP32 joined as a WiFi station (or, on Ethernet builds, its wired LAN). Example: a laptop connected to your WireGuard server from anywhere opens `http://192.168.178.20` on the network where the ESP32 sits.
+
+How it works:
+
+- **NAT**: packets arriving through the tunnel for an address in the uplink subnet are masqueraded to the ESP32's uplink address. LAN hosts answer the ESP32, so the main router of that network needs **no static route** back into the VPN. To the LAN hosts, all such connections come from the ESP32.
+- **MSS clamping**: TCP SYNs through the tunnel are clamped to tunnel MTU − 40 in both directions, so LAN hosts (which assume 1500) send segments that fit the tunnel.
+- **Path MTU**: if a LAN host sends a reply with DF set that is larger than the tunnel MTU, the ESP32 answers with ICMP Fragmentation Needed (reporting the tunnel MTU), so the host lowers its packet size.
+
+Only the uplink subnet itself is reachable (e.g. `192.168.178.0/24`); the ESP32 does not act as an internet exit for VPN peers. AP clients keep working as before.
+
+### Server side
+
+The VPN server must send traffic for the uplink subnet into the ESP32's tunnel. On a Linux WireGuard server, add the subnet to the ESP32 peer's `AllowedIPs`:
+
+```ini
+[Peer]
+# ESP32 VPN Gateway
+PublicKey = <contents of esp32_public.key>
+AllowedIPs = 10.0.0.2/32, 192.168.4.0/24, 192.168.178.0/24
+```
+
+The remote machines must route that subnet through their own tunnel as well (add it to their `AllowedIPs` for the server peer). The subnet must not overlap with the networks those machines are on.
+
+The ESP32 accepts tunnel packets from any source address (its peer's allowed IPs are `0.0.0.0/0`), so the remote machines can be other clients of the same WireGuard server or hosts behind it.
+
+### Notes and limits
+
+- **Security**: with the LAN gateway on, every machine that can send through the VPN server to this peer reaches the whole uplink network. Use it only with a VPN you control. The kill switch does not affect this feature.
+- **Requires NAT on the AP** (the default). In routed AP mode (AP NAT unchecked) the router has no NAT table, and tunnel packets go to the LAN untranslated as before.
+- **Sessions**: connections are started from the VPN side. The NAT table is shared with the AP clients (512 entries).
+- **Throughput**: traffic enters and leaves on the same radio (WiFi uplink), so expect a fraction of the normal VPN throughput.
+- **Path MTU** is reported for replies from the 16 most recently used remote endpoints (address, protocol, port); TCP is covered by the MSS clamp in any case.
+- The WireGuard server built into this firmware (`wg_server`) routes only each client's own tunnel address, not subnets behind a client, so it can't serve as the hub for this; use a Linux (or similar) WireGuard server.
+- `show vpn` shows `LAN Gateway: on (active)` while it is applied to a connected tunnel.
 
 ## Importing a Config File
 

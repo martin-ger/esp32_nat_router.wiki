@@ -12,6 +12,7 @@ The main dashboard displays:
 - Uplink connection status with signal strength
 - STA IP address
 - VPN status (when enabled)
+- VPN Server status with the number of connected clients (when enabled) *([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))*
 - Bytes sent/received
 - Monitoring (PCAP capture) status
 - Uptime
@@ -131,6 +132,18 @@ Configure WireGuard VPN tunnel for upstream traffic:
 When VPN is enabled, all NATed traffic from AP clients is routed through the WireGuard tunnel. MSS clamping (1380) and Path MTU (1440) are automatically applied. The VPN auto-reconnects when the STA interface goes down and comes back up. If a **DNS** is set, AP clients are handed that resolver while the VPN is enabled (reverting to the upstream DNS when it is disabled).
 
 <img src="https://raw.githubusercontent.com/martin-ger/esp32_nat_router/master/UI_VPN.png">
+
+*([VPN Gateway only](https://github.com/martin-ger/esp32_vpn_gateway))* In the ESP32 VPN Gateway firmware this button is labeled **VPN Client**, and the index page has no WiFi Scan button (the scan stays reachable from Getting Started).
+
+## VPN Server Page (/wgserver)
+
+> **ESP32 VPN Gateway only:** this page is part of the [ESP32 VPN Gateway](https://github.com/martin-ger/esp32_vpn_gateway) firmware (ESP32, ESP32-S3, WT32-ETH01 and ESP32-POE-ISO builds), not of the ESP32 NAT Router.
+
+Runs the [[WireGuard Server|WireGuard-Server]] for inbound VPN clients:
+- **Status**: server state and public key
+- **Settings**: enabled (on/off), listen port, MTU, tunnel IP and netmask, public host; **Save & Reboot** reboots when anything but the public host changed
+- **Clients**: name, tunnel IP, state, endpoint, last handshake, traffic, preshared key; **Config** and **Delete** per client
+- **Add Client**: name, optional public key, optional tunnel IP, preshared key (none / generate / enter), full or split tunnel. With a generated key pair the config is shown once, with a QR code for the WireGuard app and a download button
 
 ## Security
 
