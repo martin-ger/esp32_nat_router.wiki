@@ -1,11 +1,11 @@
 # MCP Bridge (AI-Ready) (BETA)
 
-The ESP32 NAT Router includes an MCP (Model Context Protocol) server (`esp_nat_bridge.py`) that allows AI assistants like Claude to configure and monitor the router programmatically. The bridge connects to the router's remote console via telnet and exposes tools covering all router functionality, including live network capture with tcpdump analysis.
+The ESP32 NAT Router includes an MCP (Model Context Protocol) server (`esp_nat_bridge.py`) that allows AI assistants like Claude to configure and monitor the router programmatically. The bridge connects to the router's remote console via SSH and exposes tools covering all router functionality, including live network capture with tcpdump analysis.
 
 ## Prerequisites
 
 ```bash
-pip install fastmcp telnetlib3
+pip install fastmcp asyncssh
 ```
 
 The router must have the **remote console enabled** with a password set:
@@ -20,9 +20,12 @@ Set environment variables to point the bridge at your router:
 
 ```bash
 export ESP_NAT_HOST=192.168.4.1     # Router IP address (default)
-export ESP_NAT_PORT=2323            # Remote console port (default)
-export ESP_NAT_PASSWORD=mypassword  # Remote console password
+export ESP_NAT_PORT=22              # Remote console SSH port (default)
+export ESP_NAT_PASSWORD=mypassword  # Router password
+export ESP_NAT_FINGERPRINT=SHA256:...  # Host key from 'remote_console status'
 ```
+
+The bridge verifies the router's SSH host key. Either set `ESP_NAT_FINGERPRINT` to the fingerprint shown by `remote_console status` (or the web UI), or connect once with `ssh admin@192.168.4.1` and accept the key so it is in `~/.ssh/known_hosts`.
 
 ## Running
 

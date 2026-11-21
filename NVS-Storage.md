@@ -149,10 +149,11 @@ See [[Remote Console|Remote-Console]].
 
 | Key | Type | Description |
 |-----|------|-------------|
-| `rc_enabled` | u8 | `1` = remote (telnet-style) console enabled. |
-| `rc_port` | u16 | TCP port the remote console listens on. |
-| `rc_bind` | u8 | Interface bind bitmask (AP / STA). |
+| `rc_enabled` | u8 | `1` = remote console (SSH) enabled. |
+| `rc_port` | u16 | TCP port the SSH server listens on (default 22). |
+| `rc_bind` | u8 | Interface bind bitmask (AP / STA / VPN). |
 | `rc_timeout` | u32 | Idle session timeout, in seconds. |
+| `rc_hostkey` | blob | SSH host private key (32-byte P-256 scalar), generated on first start. Secret: excluded from plain-text exports. |
 
 ## Syslog
 

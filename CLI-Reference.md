@@ -319,11 +319,11 @@ set_router_password
 
 ```
 remote_console   <action> [<args>]
-  Manage remote console (network CLI access)
+  Manage remote console (network CLI access over SSH)
   remote_console status               - Show status and connection info
-  remote_console enable               - Enable remote console
+  remote_console enable               - Enable remote console (SSH)
   remote_console disable              - Disable remote console
-  remote_console port <port>          - Set TCP port (default: 2323)
+  remote_console port <port>          - Set SSH port (default: 22)
   remote_console bind <ap,sta,vpn>    - Set interface binding
   remote_console timeout <seconds>    - Set idle timeout (0=none)
   remote_console kick                 - Disconnect current session

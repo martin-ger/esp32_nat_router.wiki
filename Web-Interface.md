@@ -175,6 +175,8 @@ When password protection is enabled:
 - Sessions expire after 30 minutes of inactivity
 - A "Logout" button appears on all pages when logged in
 
+**Failed logins:** after a wrong password the router holds off the next check for a short time — 1 second at first, doubling every 3 consecutive failures up to 30 seconds. A login sent during that time is refused with **"Too many failed logins. Try again in N s."** without the password being checked, so a correct password has to be re-entered once the wait is over. The backoff is shared with the [[SSH remote console|Remote-Console#login-protection]] and resets after a successful login or 15 minutes without failures. Pages you are already logged into keep working.
+
 ### Disabling the Web Interface
 
 For maximum security in open environments, you can completely disable the web interface:
