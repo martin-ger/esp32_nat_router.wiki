@@ -74,7 +74,11 @@ Connect a single WS2812 or SK6812 LED:
 
 ## OLED Display (ESP32-C3 and ESP32-S3 only)
 
-The firmware supports a 72x40 pixel (0.42") SSD1306 OLED display over I2C as found on certain ESP32-C3 mini boards and the display fold on the Heltec V3 dev board. The display is specifically designed for the small I2C OLEDs  Other display sizes or drivers are not supported.
+The firmware supports SSD1306 OLED displays over I2C (address 0x3C):
+- **ESP32-C3**: 72x40 pixel (0.42") display as found on certain ESP32-C3 mini boards.
+- **ESP32-S3**: 128x64 pixel display as on the Heltec WiFi LoRa 32 V3 board (when the OLED is enabled, GPIO 36 is driven low for Vext power and GPIO 21 pulses the OLED reset; keep those pins free on other S3 boards).
+
+Other display sizes or drivers are not supported.
 
 The display shows:
 - AP SSID
@@ -90,13 +94,16 @@ The display shows:
 The OLED display is disabled by default. Enable and configure it via the serial console:
 
 ```
-oled enable              # Enable OLED display (requires reboot)
-oled disable             # Disable OLED display (requires reboot)
-oled gpio <sda> <scl>    # Set I2C pins (default: SDA=5, SCL=6)
-oled status              # Show current configuration
+set_oled                     # Show current status and I2C pins
+set_oled enable              # Enable OLED display (requires reboot)
+set_oled disable             # Disable OLED display (requires reboot)
+set_oled_gpio                # Show current I2C pins
+set_oled_gpio <sda> <scl>    # Set I2C pins (requires reboot)
 ```
 
-The default I2C pins (SDA=5, SCL=6) match the typical wiring on ESP32-C3 mini boards with built-in OLED.
+Default I2C pins:
+- ESP32-C3: SDA=5, SCL=6 — matches the typical wiring on ESP32-C3 mini boards with built-in OLED.
+- ESP32-S3: SDA=17, SCL=18 — matches the Heltec V3 board.
 
 ## Antenna Switch (on-board / external antenna)
 
