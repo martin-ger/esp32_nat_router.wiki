@@ -352,6 +352,28 @@ See [Syslog](Syslog) for details.
 
 ---
 
+## MQTT / Home Assistant
+
+```
+mqtt  <action> [<arg1>] [<arg2>]
+  Manage the MQTT Home Assistant integration
+  mqtt status                      - Show connection state, broker, user and interval
+  mqtt enable                      - Enable and start publishing (set the broker first)
+  mqtt disable                     - Stop publishing and disconnect
+  mqtt broker <uri>                - Set broker URI (e.g. mqtt://192.168.1.100:1883)
+  mqtt user <username> <password>  - Set broker credentials
+  mqtt interval <seconds>          - Set publish interval (5-3600, default 30), effective immediately
+  mqtt rediscover                  - Re-publish the Home Assistant discovery configs
+
+  After changing the broker or credentials while MQTT is running, use
+  `mqtt disable` and `mqtt enable` to apply them.
+  %xx hex encoding is not decoded here; put values with spaces in quotes.
+```
+
+See [MQTT Home Assistant](MQTT-Home-Assistant) for details.
+
+---
+
 ## Network Settings
 
 ```
